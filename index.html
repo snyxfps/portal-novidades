@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrar · Novidades ApisulLog</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="login">
+  <aside class="login-aside">
+    <small>Produtos Digitais · Grupo Apisul</small>
+    <div>
+      <h1>Novidades<br>ApisulLog</h1>
+    </div>
+    <p>Melhorias e correções de cada edição do produto, reunidas em um só lugar.</p>
+  </aside>
+  <main class="login-main">
+    <form class="login-box" id="f" autocomplete="on">
+      <div class="brand"><img src="/assets/apisul.png" alt="Apisul"><i></i><img src="/assets/pd.png" alt="Produtos Digitais"></div>
+      <h2>Entrar</h2>
+      <p>Informe seu usuário e senha.</p>
+      <label class="field">Usuário<input id="u" name="username" autocomplete="username" required autofocus></label>
+      <label class="field">Senha<input id="p" name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" id="b">Entrar</button>
+      <div class="err" id="e" role="alert"></div>
+    </form>
+  </main>
+</div>
+<script src="/assets/common.js"></script>
+<script>
+api('me').then((me) => location.replace(me.role === 'admin' ? '/admin' : '/portal')).catch(() => {});
+document.getElementById('f').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const b = document.getElementById('b'), e = document.getElementById('e');
+  b.disabled = true; e.textContent = '';
+  try {
+    const me = await api('login', { method: 'POST', body: { username: u.value, password: p.value } });
+    location.replace(me.role === 'admin' ? '/admin' : '/portal');
+  } catch (err) {
+    e.textContent = err.message; b.disabled = false; p.select();
+  }
+});
+</script>
+</body>
+</html>

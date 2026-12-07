@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administração · Novidades ApisulLog</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="/assets/apisul.png" alt="Apisul"><i></i><img src="/assets/pd.png" alt="Produtos Digitais"></div>
+    <nav>
+      <a href="/portal">Ver portal</a>
+      <span class="who" id="who"></span>
+      <button class="linkbtn" onclick="logout()">Sair</button>
+    </nav>
+  </div>
+</header>
+
+<section class="adm-head">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Administração</div>
+      <h1>Atualizações</h1>
+    </div>
+    <button class="btn" id="novo">Nova atualização</button>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="notice" id="notice" hidden>O armazenamento ainda não está configurado: as alterações não serão salvas. Defina a variável DATABASE_URL (PostgreSQL) na Vercel (veja o README).</div>
+  <div class="stats">
+    <div><b id="sT">0</b><span>no total</span></div>
+    <div><b id="sP">0</b><span>publicadas</span></div>
+    <div><b id="sD">0</b><span>rascunhos</span></div>
+  </div>
+  <div class="tools">
+    <input class="input search" id="q" type="search" placeholder="Buscar por título, referência ou tag">
+    <select class="input" id="fs"><option value="all">Todos os status</option><option value="published">Publicadas</option><option value="draft">Rascunhos</option></select>
+    <select class="input" id="fa"><option value="all">Todas as frentes</option><option value="logistico">Logístico</option><option value="risco">Risco</option></select>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Status</th><th>Atualização</th><th>Tipo</th><th>Edição</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+
+<div class="drawer-bg" id="bg">
+  <form class="drawer" id="form">
+    <h2 id="ft">Nova atualização</h2>
+    <div class="form">
+      <label class="field">Edição<input id="fMonth" type="month" required></label>
+      <label class="field">Tipo<select id="fSection"><option value="melhorias">Melhoria</option><option value="bugs">Correção</option></select></label>
+      <label class="field">Frente<select id="fArea"><option value="logistico">Logístico</option><option value="risco">Gerenciamento de Risco</option></select></label>
+      <label class="field">Referência<input id="fRef" placeholder="Bug 12345 | ATD-12345"></label>
+      <label class="field full">Título<input id="fTitle" required maxlength="200"></label>
+      <label class="field full">Resumo<textarea id="fSummary" placeholder="O que mudou e qual o benefício para quem usa"></textarea></label>
+      <label class="field full">Tags (separadas por vírgula)<input id="fTags" placeholder="SMP, Alertas"></label>
+      <label class="field full">Detalhes (um por linha)<textarea id="fDetails"></textarea></label>
+      <label class="check full"><input type="checkbox" id="fFeat"> Destacar no topo da edição</label>
+    </div>
+    <div class="foot-actions">
+      <button type="button" class="btn" data-save="published">Publicar</button>
+      <button type="button" class="btn ghost" data-save="draft">Salvar rascunho</button>
+      <button type="button" class="btn ghost" id="cancel">Cancelar</button>
+    </div>
+    <div class="err" id="ferr"></div>
+  </form>
+</div>
+
+<script src="/assets/common.js"></script>
+<script>
+let items = [], writable = true, editing = null;
+const $ = (id) => document.getElementById(id);
+
+async function persist(next) {
+  try {
+    const res = await api('updates', { method: 'PUT', body: { items: next } });
+    items = res.items; render(); return true;
+  } catch (e) { alert(e.message); return false; }
+}
+
+function render() {
+  const q = $('q').value.trim().toLowerCase(), fs = $('fs').value, fa = $('fa').value;
+  $('sT').textContent = items.length;
+  $('sP').textContent = items.filter((i) => i.status === 'published').length;
+  $('sD').textContent = items.filter((i) => i.status === 'draft').length;
+  const list = items.filter((i) =>
+    (!q || [i.title, i.ref, i.summary, ...i.tags].join(' ').toLowerCase().includes(q)) &&
+    (fs === 'all' || i.status === fs) && (fa === 'all' || i.area === fa))
+    .sort((a, b) => b.month.localeCompare(a.month));
+  $('rows').innerHTML = list.length ? list.map((i) => `
+    <tr>
+      <td><span class="st ${i.status === 'published' ? 'pub' : 'draft'}">${i.status === 'published' ? 'Publicada' : 'Rascunho'}</span></td>
+      <td><strong>${esc(i.title)}</strong>${i.featured ? ' <span class="sub">· destaque</span>' : ''}<div class="sub">${esc(i.ref || 'Sem referência')}</div></td>
+      <td>${SECAO[i.section]}<div class="sub">${AREA[i.area]}</div></td>
+      <td>${monthLabel(i.month)}</td>
+      <td><div class="acts">
+        <button class="btn ghost small" data-edit="${esc(i.id)}">Editar</button>
+        <button class="btn ghost small" data-toggle="${esc(i.id)}">${i.status === 'published' ? 'Despublicar' : 'Publicar'}</button>
+        <button class="btn danger small" data-del="${esc(i.id)}">Excluir</button>
+      </div></td>
+    </tr>`).join('') : '<tr><td colspan="5" class="empty">Nada por aqui.</td></tr>';
+}
+
+function openForm(i) {
+  editing = i ? i.id : null;
+  $('ft').textContent = i ? 'Editar atualização' : 'Nova atualização';
+  $('fMonth').value = i ? i.month : new Date().toISOString().slice(0, 7);
+  $('fSection').value = i ? i.section : 'melhorias';
+  $('fArea').value = i ? i.area : 'logistico';
+  $('fRef').value = i ? i.ref : '';
+  $('fTitle').value = i ? i.title : '';
+  $('fSummary').value = i ? i.summary : '';
+  $('fTags').value = i ? i.tags.join(', ') : '';
+  $('fDetails').value = i ? i.details.join('\n') : '';
+  $('fFeat').checked = i ? i.featured : false;
+  $('ferr').textContent = '';
+  $('bg').classList.add('open');
+  $('fTitle').focus();
+}
+const closeForm = () => $('bg').classList.remove('open');
+
+async function save(status) {
+  if (!$('form').reportValidity()) return;
+  const item = {
+    id: editing || 'u-' + Date.now().toString(36),
+    status, featured: $('fFeat').checked,
+    section: $('fSection').value, area: $('fArea').value, month: $('fMonth').value,
+    title: $('fTitle').value.trim(), summary: $('fSummary').value.trim(), ref: $('fRef').value.trim(),
+    tags: $('fTags').value.split(',').map((x) => x.trim()).filter(Boolean),
+    details: $('fDetails').value.split('\n').map((x) => x.trim()).filter(Boolean),
+  };
+  const next = editing ? items.map((i) => (i.id === editing ? item : i)) : [item, ...items];
+  if (await persist(next)) closeForm();
+}
+
+$('novo').onclick = () => openForm();
+$('cancel').onclick = closeForm;
+$('bg').addEventListener('click', (e) => { if (e.target === $('bg')) closeForm(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeForm(); });
+document.querySelectorAll('[data-save]').forEach((b) => (b.onclick = () => save(b.dataset.save)));
+['q', 'fs', 'fa'].forEach((id) => $(id).addEventListener('input', render));
+$('rows').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.edit) openForm(items.find((i) => i.id === b.dataset.edit));
+  if (b.dataset.toggle) persist(items.map((i) => (i.id === b.dataset.toggle ? { ...i, status: i.status === 'published' ? 'draft' : 'published' } : i)));
+  if (b.dataset.del && confirm('Excluir esta atualização? Não dá para desfazer.')) persist(items.filter((i) => i.id !== b.dataset.del));
+});
+
+(async () => {
+  const me = await guard('admin');
+  if (!me) return;
+  $('who').textContent = me.username;
+  const res = await api('updates');
+  items = res.items; writable = res.writable;
+  $('notice').hidden = writable;
+  render();
+})();
+</script>
+</body>
+</html>

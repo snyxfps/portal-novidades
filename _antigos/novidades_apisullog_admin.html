@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Novidades ApisulLog | Administração</title>
+<style>
+:root {
+  --navy:#06385d; --navy2:#032b4a; --blue:#086c9e; --cyan:#1ec7d6; --bg:#f5f8fb;
+  --card:#fff; --text:#0b2b45; --muted:#66798c; --line:#dfe8ef; --soft:#edf4f8;
+  --red:#e45454; --green:#26a269; --shadow:0 12px 34px rgba(7,54,90,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:1240px;margin:auto;padding:12px 22px;display:flex;align-items:center;gap:28px}
+.logos{display:flex;align-items:center;gap:18px;min-width:360px}
+.logos img.apisul{width:160px;height:54px;object-fit:contain;object-position:left center}
+.divider{height:38px;width:1px;background:#cbd8e3}
+.logos img.pd{width:210px;height:54px;object-fit:contain;object-position:left center}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{text-decoration:none;color:#17405f;font-size:14px;font-weight:700}
+.nav a:hover{color:var(--blue)}
+.hero{background:
+  radial-gradient(circle at 80% 10%,rgba(30,199,214,.20),transparent 28%),
+  linear-gradient(120deg,var(--navy2),var(--navy));color:white}
+.heroIn{max-width:1240px;margin:auto;padding:54px 22px 48px;display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#9fe8ef;font-weight:900}
+h1{font-size:clamp(42px,5vw,66px);line-height:.98;letter-spacing:-1.8px;margin:12px 0 14px}
+.hero p{color:#d6e6f2;font-size:18px;line-height:1.55;max-width:720px}
+.heroPanel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:22px;border-radius:24px}
+.heroPanel b{display:block;font-size:28px;margin-bottom:8px}
+.heroStats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.heroStats div{background:rgba(255,255,255,.08);padding:13px;border-radius:14px}
+.heroStats strong{display:block;font-size:20px}
+.heroStats span{font-size:12px;color:#c8dbe8}
+.wrap{max-width:1240px;margin:auto;padding:32px 22px 48px}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);padding:14px;border-radius:18px;box-shadow:0 5px 20px rgba(7,54,90,.05)}
+.search{flex:1;min-width:260px;display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid #d6e2eb;padding:11px 14px;border-radius:12px}
+.search input{border:0;outline:0;background:transparent;width:100%;color:var(--text)}
+.select{border:1px solid #d6e2eb;background:#fff;padding:11px 12px;border-radius:12px;color:var(--text);font-weight:700}
+.mainTabs{display:flex;gap:10px;margin:28px 0 12px;flex-wrap:wrap}
+.mainTab{border:1px solid var(--line);background:#fff;color:var(--text);padding:12px 18px;border-radius:12px;font-weight:900;cursor:pointer}
+.mainTab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.subfilters{display:flex;gap:8px;margin-bottom:22px}
+.subfilter{border:1px solid var(--line);background:#fff;color:#31526d;padding:9px 14px;border-radius:999px;font-weight:800;cursor:pointer}
+.subfilter.active{background:#dff3f7;color:#075d70;border-color:#bde5ec}
+.sectionHead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:26px 0 16px}
+.sectionHead h2{margin:0;font-size:28px}
+.sectionHead p{margin:5px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(7,54,90,.04);display:flex;flex-direction:column;min-height:286px;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.cardTop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.icon{width:46px;height:46px;border-radius:14px;background:#eef5fb;display:grid;place-items:center;font-size:21px}
+.badge{font-size:11px;font-weight:900;border-radius:999px;padding:6px 9px}
+.badge.new{background:#d7f8fb;color:#006878} .badge.fix{background:#ffe1e1;color:#a92c2c}
+.card h3{font-size:19px;line-height:1.22;margin:14px 0 8px}
+.card p{font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.tag{background:#edf3f8;color:#31526d;border-radius:999px;padding:6px 9px;font-size:11px;font-weight:800}
+.meta{margin-top:11px;color:#91a0ad;font-size:11px}
+.detailsBtn{margin-top:12px;border:0;background:transparent;color:#05699b;font-weight:900;padding:0;text-align:left;cursor:pointer}
+.empty{padding:42px;text-align:center;background:#fff;border:1px dashed #cfdbe4;border-radius:18px;color:var(--muted)}
+.timeline{margin-top:42px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.timeline h3{margin:0 0 16px}
+.tline{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.titem{display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:999px;background:#eef5fb;font-weight:800;color:#34536b}
+.titem.active{background:var(--navy);color:white}
+.tdot{width:9px;height:9px;border-radius:50%;background:var(--cyan)}
+.titem.disabled{opacity:.5}
+.highlight{margin-top:30px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.feature{background:linear-gradient(135deg,#06385d,#0a6d9b);color:#fff;border-radius:22px;padding:26px;min-height:200px}
+.feature h3{font-size:28px;margin:8px 0 10px}
+.feature p{color:#d5e6f1;max-width:650px;line-height:1.55}
+.feature .mini{display:inline-block;background:rgba(255,255,255,.12);padding:7px 10px;border-radius:999px;font-size:11px;font-weight:900}
+.sideFeature{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.sideFeature h4{margin:0 0 10px;font-size:20px}
+.sideFeature p{margin:0;color:var(--muted);line-height:1.5}
+.footer{background:#052f4f;color:white;margin-top:40px}
+.footerIn{max-width:1240px;margin:auto;padding:28px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.footerLogos{display:flex;gap:14px;align-items:center}
+.footerLogos img{height:34px;width:auto;object-fit:contain;filter:brightness(0) invert(1)}
+.modal{position:fixed;inset:0;background:rgba(2,27,45,.62);display:none;align-items:center;justify-content:center;padding:22px;z-index:80}
+.modal.open{display:flex}
+.modalCard{background:#fff;max-width:760px;width:100%;max-height:86vh;overflow:auto;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.28)}
+.modalHead{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.modalBody{padding:24px}
+.close{border:0;background:#eef3f7;width:36px;height:36px;border-radius:12px;cursor:pointer;font-size:18px}
+.modalBody ul{padding-left:20px;line-height:1.6}
+.modalBody .refbox{background:#f3f7fa;border-radius:12px;padding:12px 14px;color:#557084;font-size:13px;margin-top:18px}
+@media(max-width:950px){.grid{grid-template-columns:1fr 1fr}.heroIn,.highlight{grid-template-columns:1fr}.nav{display:none}.logos{min-width:0}}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.logos img.apisul{width:120px}.logos img.pd{width:150px}.divider{display:none}.heroStats{grid-template-columns:1fr}.footerIn{flex-direction:column;align-items:flex-start}}
+
+.heroStatsTwo{grid-template-columns:repeat(2,1fr)}
+.singleHighlight{grid-template-columns:1fr}
+.latestRibbon{
+  display:inline-flex;align-items:center;gap:8px;margin-left:8px;
+  background:#d7f8fb;color:#006878;border-radius:999px;padding:6px 10px;
+  font-size:11px;font-weight:900;vertical-align:middle
+}
+.historyGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.historyCard{border:1px solid var(--line);background:#fff;border-radius:16px;padding:16px;cursor:pointer;text-align:left}
+.historyCard.active{border-color:#79d8e1;box-shadow:0 8px 22px rgba(7,54,90,.08)}
+.historyCard strong{display:block;margin-bottom:4px}.historyCard span{font-size:12px;color:var(--muted)}
+.adminToggle{margin-top:22px;border:1px solid var(--line);background:#fff;color:#24465f;padding:10px 14px;border-radius:12px;font-weight:900;cursor:pointer}
+.adminPanel{display:none;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.adminPanel.open{display:block}
+.adminGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.adminGrid label{font-size:12px;font-weight:800;color:#49657a}
+.adminGrid input,.adminGrid select,.adminGrid textarea{width:100%;margin-top:6px;border:1px solid #d6e2eb;border-radius:10px;padding:10px;background:#fff}
+.adminGrid textarea{min-height:90px;resize:vertical}
+.adminActions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.primaryBtn{border:0;background:var(--navy);color:#fff;padding:10px 14px;border-radius:10px;font-weight:900;cursor:pointer}
+.secondaryBtn{border:1px solid var(--line);background:#fff;color:#24465f;padding:10px 14px;border-radius:10px;font-weight:900;cursor:pointer}
+.permalink{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:#05699b;font-weight:900;font-size:13px;cursor:pointer}
+.portalNote{font-size:12px;color:#718396;margin-top:10px}
+@media(max-width:900px){.historyGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.historyGrid,.adminGrid{grid-template-columns:1fr}}
+
+
+.footerContact{align-items:flex-start}
+.contactIntro{margin:18px 0 10px!important;color:#d5e4ee!important;font-size:14px!important}
+.contactLinks{display:flex;gap:10px;flex-wrap:wrap}
+.contactLinks a{text-decoration:none}
+.whatsappBtn,.emailBtn{
+  display:inline-flex;align-items:center;gap:9px;padding:10px 13px;border-radius:12px;
+  font-size:13px;font-weight:900;transition:.2s
+}
+.whatsappBtn{background:#25D366;color:#fff}
+.whatsappBtn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(37,211,102,.22)}
+.whatsappBtn svg{width:21px;height:21px;flex:0 0 21px}
+.emailBtn{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);color:#fff}
+.emailBtn:hover{background:rgba(255,255,255,.16)}
+.mailIcon{font-size:17px}
+.footerBrandText{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.footerBrandText strong{font-size:18px;letter-spacing:.5px}
+.footerBrandText span{color:#9fc5da;font-size:13px;letter-spacing:.8px;text-transform:uppercase}
+@media(max-width:650px){
+  .footerBrandText{text-align:left;align-items:flex-start}
+  .contactLinks{flex-direction:column;align-items:flex-start}
+}
+
+
+/* Admin prototype */
+.adminEntryBtn{
+  margin-left:8px;border:1px solid #c9d9e6;background:#fff;color:#17405f;
+  padding:9px 13px;border-radius:10px;font-size:13px;font-weight:900;cursor:pointer
+}
+.adminEntryBtn:hover{background:#eef5f9}
+.loginOverlay,.adminOverlay{
+  position:fixed;inset:0;z-index:120;background:#eef4f8;
+  display:none;align-items:center;justify-content:center;padding:20px
+}
+.loginOverlay.open,.adminOverlay.open{display:flex}
+.loginCard{
+  width:min(440px,100%);background:#fff;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.28);
+  padding:26px
+}
+.loginBrand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.loginBrand .miniMark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#1ec7d6,#086c9e);display:grid;place-items:center;color:white;font-weight:900}
+.loginCard h2{margin:0 0 7px}.loginCard p{margin:0 0 18px;color:var(--muted);line-height:1.5}
+.loginField{display:block;font-size:12px;font-weight:900;color:#49657a;margin-top:12px}
+.loginField input{width:100%;margin-top:6px;border:1px solid #d6e2eb;border-radius:10px;padding:11px}
+.loginActions{display:flex;gap:10px;margin-top:18px}
+.msBtn{flex:1;border:0;background:#0b63ce;color:#fff;padding:11px 14px;border-radius:10px;font-weight:900;cursor:pointer}
+.cancelBtn{border:1px solid var(--line);background:#fff;color:#24465f;padding:11px 14px;border-radius:10px;font-weight:900;cursor:pointer}
+
+.adminShell{
+  width:min(1180px,100%);height:min(88vh,880px);background:#f6f9fb;border-radius:24px;
+  box-shadow:0 30px 80px rgba(0,0,0,.30);display:grid;grid-template-columns:250px 1fr;overflow:hidden
+}
+.adminSide{background:#06385d;color:#fff;padding:22px;display:flex;flex-direction:column}
+.adminSide h3{margin:0 0 6px}.adminSide small{color:#b8d0df}
+.adminUser{margin-top:20px;padding:12px;border-radius:14px;background:rgba(255,255,255,.08);font-size:12px;line-height:1.5}
+.adminNav{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.adminNav button{border:0;background:transparent;color:#d7e7f1;text-align:left;padding:10px 12px;border-radius:10px;font-weight:800;cursor:pointer}
+.adminNav button.active,.adminNav button:hover{background:rgba(255,255,255,.12);color:#fff}
+.adminLogout{margin-top:auto;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;padding:10px 12px;border-radius:10px;font-weight:900;cursor:pointer}
+.adminMain{padding:22px;overflow:auto}
+.adminHeader{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.adminHeader h2{margin:0}.adminHeader p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.newCallBtn{border:0;background:#0b63ce;color:#fff;padding:11px 14px;border-radius:10px;font-weight:900;cursor:pointer}
+.adminStats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.adminStat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.adminStat b{display:block;font-size:22px}.adminStat span{font-size:12px;color:var(--muted)}
+.adminToolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.adminToolbar input,.adminToolbar select{border:1px solid #d6e2eb;background:#fff;padding:10px 11px;border-radius:10px}
+.adminToolbar input{flex:1;min-width:220px}
+.adminTableWrap{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:auto}
+.adminTable{width:100%;border-collapse:collapse;min-width:800px}
+.adminTable th,.adminTable td{padding:13px 14px;border-bottom:1px solid #edf2f6;text-align:left;font-size:13px;vertical-align:top}
+.adminTable th{background:#f7fafc;color:#4c6578;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.statusBadge{display:inline-flex;padding:6px 9px;border-radius:999px;font-size:11px;font-weight:900}
+.statusDraft{background:#fff2cc;color:#8a6500}.statusPublished{background:#daf4e6;color:#17653c}
+.rowActions{display:flex;gap:7px;flex-wrap:wrap}
+.rowActions button{border:1px solid var(--line);background:#fff;padding:7px 9px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer}
+.rowActions .publish{color:#17653c;border-color:#bfe7d1}.rowActions .unpublish{color:#8a6500;border-color:#ead89d}.rowActions .delete{color:#a92c2c;border-color:#f0caca}
+.formPanel{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+.formPanel.open{display:block}
+.formPanel h3{margin:0 0 14px}
+.formGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.formGrid label{font-size:12px;font-weight:900;color:#49657a}
+.formGrid input,.formGrid select,.formGrid textarea{width:100%;margin-top:6px;border:1px solid #d6e2eb;border-radius:10px;padding:10px;background:#fff}
+.formGrid textarea{min-height:90px;resize:vertical}
+.formFull{grid-column:1/-1}
+.formActions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.saveDraftBtn{border:1px solid var(--line);background:#fff;color:#24465f;padding:10px 14px;border-radius:10px;font-weight:900;cursor:pointer}
+.publishNowBtn{border:0;background:#26a269;color:#fff;padding:10px 14px;border-radius:10px;font-weight:900;cursor:pointer}
+.adminHint{background:#eaf4fb;border:1px solid #cae0ef;border-radius:14px;padding:13px;color:#3d5c72;font-size:12px;line-height:1.5;margin-bottom:16px}
+@media(max-width:840px){
+  .adminShell{grid-template-columns:1fr;height:94vh}.adminSide{display:none}
+  .adminStats{grid-template-columns:1fr 1fr}.formGrid{grid-template-columns:1fr}
+  .formFull{grid-column:auto}
+}
+
+</style>
+</head>
+<body>
+
+<div style="padding:18px 22px;background:#fff;border-bottom:1px solid #dfe8ef;display:flex;justify-content:space-between;align-items:center">
+         <div><strong style="color:#06385d">Novidades ApisulLog</strong><div style="font-size:12px;color:#66798c">Área administrativa</div></div>
+         <a href="novidades_apisullog_publico.html" style="text-decoration:none;color:#05699b;font-weight:800">← Ver portal público</a>
+       </div>
+
+
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="modalCard">
+    <div class="modalHead">
+      <div><div id="modalBadge"></div><h2 id="modalTitle" style="margin:9px 0 0"></h2></div>
+      <button id="closeModal" class="close">✕</button>
+    </div>
+    <div id="modalBody" class="modalBody"></div>
+  </div>
+</div>
+
+
+<script>
+const baseUpdates = [
+  {section:'melhorias',area:'logistico',month:'Agosto 2026',icon:'🤖',title:'ChatBot Telegram',summary:'Restabelecimento do ChatBot do Telegram com melhorias de estabilidade, continuidade do serviço e segurança de configuração.',tags:['Logístico','ChatBot'],ref:'US 36377 | ATD-23413',details:['Funcionamento do ChatBot restabelecido.','Continuidade do serviço após publicações.','Adequação de configurações por ambiente e reforço de segurança.']},
+  {section:'melhorias',area:'logistico',month:'Agosto 2026',icon:'👤',title:'Identificação automática de motorista com Trimble',summary:'Eventos das câmeras Trimble podem identificar e vincular automaticamente o motorista à SMP, inclusive pelo ID único da tecnologia.',tags:['Trimble','Automação'],ref:'US 37556 e 38624',details:['Identificação automática durante a viagem.','Vínculo do motorista à SMP.','Cadastro automático quando necessário.','Uso do ID Trimble como referência principal.','Tratamento para evitar cadastros e históricos duplicados.']},
+  {section:'melhorias',area:'logistico',month:'Agosto 2026',icon:'🗺️',title:'Novos filtros na Visão Logística',summary:'Novos filtros de Região, Sub-região e Tipo de Alerta tornam a consulta de SMPs mais direcionada.',tags:['Visão Logística','Filtros'],ref:'US 38450 | ATD-31957',details:['Região e Sub-região de origem.','Região e Sub-região de destino.','Filtro por Tipo de Alerta.','Aplicação dos filtros na grade e no mapa.']},
+  {section:'melhorias',area:'logistico',month:'Agosto 2026',icon:'🌡️',title:'Sub-faixas de Controle de Temperatura',summary:'Mais precisão no acompanhamento da temperatura, com sub-faixas configuráveis, eventos e visualização no histograma.',tags:['Temperatura','Monitoramento'],ref:'US 37841, 38297 e 38298',details:['Configuração de até 4 sub-faixas por tipo de operação.','Geração de eventos conforme tempo de permanência.','Eventos disponíveis na Consulta de Alertas e APIs.','Visualização das sub-faixas no Histograma da Gestão de Temperatura.']},
+  {section:'melhorias',area:'logistico',month:'Agosto 2026',icon:'🚚',title:'Evoluções na Gestão de Fretes',summary:'Novos status, notificações automáticas e atualização de ofertas em andamento deixam a gestão mais ágil e transparente.',tags:['Fretes','WhatsApp','Status'],ref:'US 37803/37820, 37026, 37068 e 37804',details:['Novos status e totalizadores.','Notificações por e-mail e WhatsApp.','Comunicação para transportador e embarcador.','Atualização de ofertas enquanto Novo ou Em Análise.']},
+  {section:'melhorias',area:'logistico',month:'Agosto 2026',icon:'🔌',title:'Integração MiX Telematics',summary:'Ampliação da integração com posições, eventos operacionais, Safety, fotos e vídeos.',tags:['MiX Telematics','Integração'],ref:'US 38061, 38394, 38395 e 39208',details:['Recebimento automático de posições.','Eventos operacionais e de comportamento do motorista.','Eventos Safety de câmeras.','Fotos e vídeos vinculados aos eventos.','Ajustes no conector específico da MiX.']},
+  {section:'melhorias',area:'logistico',month:'Agosto 2026',icon:'📍',title:'Rastreador principal e filtro por Rastreador',summary:'Mais consistência no histórico e mais flexibilidade na consulta das posições por rastreador.',tags:['Rastreamento','Visão Logística'],ref:'US 38058 e 38062 | ATD-27250',details:['Priorização do rastreador principal no reprocessamento de histórico.','Novo filtro Rastreador na Visão Logística.']},
+  {section:'melhorias',area:'risco',month:'Agosto 2026',icon:'📡',title:'Comando Solicitar PP - Imobtrack',summary:'A operação passa a poder solicitar o Ponto de Parada diretamente pelo sistema para veículos com tecnologia Imobtrack.',tags:['Risco','Imobtrack'],ref:'Melhoria 38719',details:['Disponibilização do comando Solicitar PP.','Solicitação realizada diretamente pelo sistema.','Envio do comando por meio da integração com a Imobtrack.']},
+  {section:'melhorias',area:'risco',month:'Agosto 2026',icon:'🛡️',title:'Validação de tipo de motorista no lançamento da SMP',summary:'Cada projeto pode definir quais tipos de motorista estão autorizados a realizar o lançamento da SMP.',tags:['Risco','SMP'],ref:'Melhoria 37408 | ATD-24033',details:['Perfis permitidos por projeto.','Validação automática no lançamento.','Aplicação em Site, Integração, Pré-SMP, SMP Agendada e Relançamento.']},
+
+  {section:'bugs',area:'logistico',month:'Agosto 2026',icon:'✅',title:'Finalização automática da SMP',summary:'Ajustamos os registros de entrada e saída dos pontos para tornar a finalização automática da viagem mais consistente.',tags:['SMP','Viagem'],ref:'Bug 35495 | ATD-21599',details:['Registro correto de saída dos pontos intermediários e do destino.','Prevenção de eventos duplicados de saída.','Finalização automática mais consistente após a saída do destino.']},
+  {section:'bugs',area:'logistico',month:'Agosto 2026',icon:'📊',title:'Ordenação e agrupamento dos Painéis de Alerta',summary:'A ordenação e o agrupamento agora consideram todos os registros, inclusive os distribuídos em outras páginas.',tags:['Visão Logística','Alertas'],ref:'Bug 38445 | ATD-31887',details:['Agrupamento considerando todo o conjunto de dados.','Ordenação consistente entre páginas.']},
+  {section:'bugs',area:'logistico',month:'Agosto 2026',icon:'🔄',title:'Finalização de Workflows',summary:'Corrigimos cenários em que Workflows finalizados ainda permaneciam abertos no histórico e nos controles do sistema.',tags:['Workflow','Integra 2.0'],ref:'Bug 39089 | ATD-33504',details:['Conclusão e finalização alinhadas entre as etapas.','Status consistente no histórico e nos controles.']},
+  {section:'bugs',area:'logistico',month:'Agosto 2026',icon:'📏',title:'Ordenação de quilometragem na Gestão de Frotas',summary:'As colunas Total KM dia Anterior e Total KM dia Atual passam a respeitar corretamente a ordenação selecionada.',tags:['Gestão de Frotas','KM'],ref:'Bug 38116 | ATD-30557',details:['Ordenação do maior para o menor.','Ordenação do menor para o maior.']},
+
+  {section:'bugs',area:'risco',month:'Agosto 2026',icon:'📋',title:'Eventos do Integra apresentados no relatório',summary:'Corrigida a divergência entre os eventos exibidos no Checklist e aqueles apresentados no relatório.',tags:['Risco','Relatório'],ref:'Bug 37640 | ATD-28635',details:['Relatório passa a considerar corretamente os eventos desde o início efetivo do teste.']},
+  {section:'bugs',area:'risco',month:'Agosto 2026',icon:'🧭',title:'Alertas em área segura',summary:'Corrigimos a geração indevida de alertas para veículos localizados em áreas cadastradas como seguras.',tags:['Alertas','Área Segura'],ref:'Bug 38304 | ATD-27556',details:['Respeito à condição de área segura.','Redução de alertas e tratativas indevidas.']},
+  {section:'bugs',area:'risco',month:'Agosto 2026',icon:'⏱️',title:'Parada após reinício de viagem',summary:'O evento anterior passa a ser encerrado corretamente após a retomada da viagem, evitando alertas desatualizados.',tags:['Parada','Viagem'],ref:'Bug 38858 | ATD-32118',details:['Encerramento adequado do evento Parada Não Informada após o reinício da viagem.']},
+  {section:'bugs',area:'risco',month:'Agosto 2026',icon:'🎥',title:'Eventos e vídeos Safety',summary:'Aprimoramos o recebimento de eventos e evidências Safety da tecnologia SASCAR no Integra.',tags:['Safety','SASCAR'],ref:'Bug 38672 | ATD-32440',details:['Ajustes no recebimento de eventos Safety.','Melhoria na captura e disponibilidade das evidências em vídeo.']},
+  {section:'bugs',area:'risco',month:'Agosto 2026',icon:'📣',title:'Comandos de sirene Imobtrack',summary:'Corrigimos o direcionamento dos comandos de sirene conforme a configuração do veículo.',tags:['Imobtrack','Comandos'],ref:'Bug 38659',details:['Comandos passam a ser direcionados corretamente ao equipamento configurado no veículo.']},
+  {section:'bugs',area:'risco',month:'Agosto 2026',icon:'🔧',title:'Alteração de sensor em SMP em aprovação',summary:'Corrigimos o erro ao salvar alterações de sensor em carretas vinculadas a uma SMP em processo de aprovação.',tags:['Sensor','SMP'],ref:'Bug 38431 | ATD-31869',details:['Alterações de sensor podem ser salvas normalmente mesmo com a SMP em aprovação.']}
+];
+
+const slugify = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const customUpdates = JSON.parse(localStorage.getItem('apisulCustomUpdates') || '[]');
+let updates = [...baseUpdates, ...customUpdates];
+let currentSection='melhorias', currentArea='all', currentMonth='Agosto 2026';
+
+function months(){
+  const ms=[...new Set(updates.map(u=>u.month||'Agosto 2026'))];
+  return ms.sort((a,b)=>b.localeCompare(a,'pt-BR'));
+}
+function updateCounters(){
+  document.getElementById('countMelhorias').textContent=updates.filter(u=>u.month===currentMonth&&u.section==='melhorias').length;
+  document.getElementById('countCorrecoes').textContent=updates.filter(u=>u.month===currentMonth&&u.section==='bugs').length;
+}
+function renderHistory(){
+  const wrap=document.getElementById('historyGrid');
+  wrap.innerHTML=months().map((m,i)=>`
+    <button class="historyCard ${m===currentMonth?'active':''}" onclick="selectMonth('${m.replace(/'/g,"&#39;")}')">
+      <strong>${m} ${i===0?'<span class="latestRibbon">MAIS RECENTE</span>':''}</strong>
+      <span>${updates.filter(u=>u.month===m).length} atualizações publicadas</span>
+    </button>`).join('');
+}
+function selectMonth(m){
+  currentMonth=m;
+  document.getElementById('month').value=m;
+  renderHistory(); updateCounters(); render();
+  window.scrollTo({top:document.getElementById('novidades').offsetTop-70,behavior:'smooth'});
+}
+function syncMonthSelect(){
+  const sel=document.getElementById('month');
+  sel.innerHTML=months().map(m=>`<option ${m===currentMonth?'selected':''}>${m}</option>`).join('');
+}
+function render(){
+  const term=document.getElementById('search').value.trim().toLowerCase();
+  const list=updates.filter(u=>(u.month||'Agosto 2026')===currentMonth && u.section===currentSection && (currentArea==='all'||u.area===currentArea) &&
+    (!term || (u.title+' '+u.summary+' '+u.tags.join(' ')+' '+u.ref+' '+u.details.join(' ')).toLowerCase().includes(term)));
+  const grid=document.getElementById('grid');
+  if(!list.length){grid.innerHTML='<div class="empty">Nenhuma atualização encontrada com esses filtros.</div>';return;}
+  grid.innerHTML=list.map(u=>{
+    const slug=slugify(u.title+'-'+u.ref);
+    return `<article class="card">
+      <div class="cardTop"><div class="icon">${u.icon||'✨'}</div><span class="badge ${u.section==='melhorias'?'new':'fix'}">${u.section==='melhorias'?'NOVO':'CORRIGIDO'}</span></div>
+      <h3>${u.title}</h3><p>${u.summary}</p>
+      <div class="tags">${u.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="meta">${u.ref}</div>
+      <button class="detailsBtn" onclick="openBySlug('${slug}')">Ver detalhes →</button>
+      <div class="permalink" onclick="copyLink('${slug}')">🔗 Copiar link desta atualização</div>
+    </article>`;
+  }).join('');
+}
+function openBySlug(slug,push=true){
+  const u=updates.find(x=>slugify(x.title+'-'+x.ref)===slug);
+  if(!u)return;
+  document.getElementById('modalBadge').innerHTML=`<span class="badge ${u.section==='melhorias'?'new':'fix'}">${u.section==='melhorias'?'MELHORIA':'CORREÇÃO'}</span>`;
+  document.getElementById('modalTitle').textContent=u.title;
+  document.getElementById('modalBody').innerHTML=`<p style="font-size:16px;line-height:1.6;color:#4c6578">${u.summary}</p>
+    <h3>Principais entregas</h3><ul>${u.details.map(d=>`<li>${d}</li>`).join('')}</ul>
+    <div class="refbox"><strong>Referência:</strong> ${u.ref}<br><strong>Frente:</strong> ${u.area==='logistico'?'Logístico':'Gerenciamento de Risco'}<br><strong>Edição:</strong> ${u.month||'Agosto 2026'}</div>
+    <div class="permalink" onclick="copyLink('${slug}')">🔗 Copiar URL individual</div>`;
+  document.getElementById('modal').classList.add('open');
+  if(push) history.replaceState(null,'','#update='+encodeURIComponent(slug));
+}
+async function copyLink(slug){
+  const url=location.href.split('#')[0]+'#update='+encodeURIComponent(slug);
+  try{await navigator.clipboard.writeText(url);alert('Link copiado!');}catch(e){prompt('Copie o link:',url);}
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  if(location.hash.startsWith('#update=')) history.replaceState(null,'',location.pathname+location.search);
+}
+
+document.querySelectorAll('.mainTab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.mainTab').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  currentSection=b.dataset.section;
+  document.getElementById('sectionTitle').innerHTML=(currentSection==='melhorias'?'Melhorias':'Bugs / Correções')+' <span class="latestRibbon">● MAIS RECENTE</span>';
+  document.getElementById('sectionSub').textContent=currentSection==='melhorias'?'Novas funcionalidades e evoluções que chegaram ao produto.':'Principais correções com impacto percebido na operação.';
+  render();
+}));
+document.querySelectorAll('.subfilter').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.subfilter').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  currentArea=b.dataset.area; render();
+}));
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('month').addEventListener('change',e=>selectMonth(e.target.value));
+document.getElementById('closeModal').addEventListener('click',closeModal);
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+
+document.getElementById('adminToggle').addEventListener('click',()=>document.getElementById('adminPanel').classList.toggle('open'));
+document.getElementById('saveUpdate').addEventListener('click',()=>{
+  const title=document.getElementById('admTitle').value.trim();
+  const month=document.getElementById('admMonth').value.trim();
+  if(!title||!month){alert('Preencha pelo menos Mês / edição e Título.');return;}
+  const item={
+    section:document.getElementById('admSection').value,
+    area:document.getElementById('admArea').value,
+    month, icon:document.getElementById('admSection').value==='melhorias'?'✨':'🛠️',
+    title,
+    summary:document.getElementById('admSummary').value.trim()||'Atualização adicionada pela área administrativa.',
+    ref:document.getElementById('admRef').value.trim()||'Sem referência',
+    tags:document.getElementById('admTags').value.split(',').map(x=>x.trim()).filter(Boolean),
+    details:document.getElementById('admDetails').value.split('\n').map(x=>x.trim()).filter(Boolean)
+  };
+  const stored=JSON.parse(localStorage.getItem('apisulCustomUpdates')||'[]'); stored.push(item);
+  localStorage.setItem('apisulCustomUpdates',JSON.stringify(stored));
+  updates=[...baseUpdates,...stored];
+  currentMonth=month;
+  syncMonthSelect(); renderHistory(); updateCounters(); render();
+  ['admTitle','admSummary','admRef','admTags','admDetails'].forEach(id=>document.getElementById(id).value='');
+  alert('Atualização adicionada ao protótipo.');
+});
+document.getElementById('clearCustom').addEventListener('click',()=>{
+  if(confirm('Remover todas as atualizações adicionadas localmente?')){
+    localStorage.removeItem('apisulCustomUpdates');
+    updates=[...baseUpdates]; currentMonth='Agosto 2026';
+    syncMonthSelect(); renderHistory(); updateCounters(); render();
+  }
+});
+document.getElementById('exportData').addEventListener('click',()=>{
+  const data=JSON.stringify(updates,null,2);
+  const blob=new Blob([data],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='apisullog_releases.json'; a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+syncMonthSelect(); renderHistory(); updateCounters(); render();
+
+if(location.hash.startsWith('#update=')){
+  const slug=decodeURIComponent(location.hash.slice(8));
+  setTimeout(()=>openBySlug(slug,false),50);
+}
+
+// ===== Admin prototype =====
+const ADMIN_ALLOWED = [
+  'produtosdigitais@apisul.com.br',
+  'growth.pd@apisul.com.br',
+  'admin.pd@apisul.com.br'
+];
+
+function getAdminItems(){
+  const stored = JSON.parse(localStorage.getItem('apisulAdminItems') || 'null');
+  if(stored) return stored;
+  // Seed published items from current portal content.
+  const seeded = updates.map((u,idx)=>({...u,id:'seed-'+idx,status:'published'}));
+  localStorage.setItem('apisulAdminItems', JSON.stringify(seeded));
+  return seeded;
+}
+let adminItems = getAdminItems();
+
+function saveAdminItems(){
+  localStorage.setItem('apisulAdminItems', JSON.stringify(adminItems));
+  // Only published admin items appear in public portal.
+  const published = adminItems.filter(x=>x.status==='published').map(({id,status,...rest})=>rest);
+  updates = published;
+  syncMonthSelect(); renderHistory(); updateCounters(); render();
+  renderAdminTable();
+}
+
+function openLogin(){
+  document.getElementById('loginOverlay').classList.add('open');
+  document.getElementById('loginOverlay').setAttribute('aria-hidden','false');
+}
+function closeLogin(){
+  document.getElementById('loginOverlay').classList.remove('open');
+}
+function openAdminPanel(){
+  document.getElementById('adminOverlay').classList.add('open');
+  renderAdminTable();
+}
+function closeAdminPanel(){
+  document.getElementById('adminOverlay').classList.remove('open');
+}
+function adminStats(){
+  document.getElementById('admTotal').textContent=adminItems.length;
+  document.getElementById('admPublished').textContent=adminItems.filter(x=>x.status==='published').length;
+  document.getElementById('admDrafts').textContent=adminItems.filter(x=>x.status==='draft').length;
+}
+function renderAdminTable(){
+  adminStats();
+  const q=(document.getElementById('adminSearch')?.value||'').toLowerCase();
+  const sf=document.getElementById('adminStatusFilter')?.value||'all';
+  const af=document.getElementById('adminAreaFilter')?.value||'all';
+  const list=adminItems.filter(x=>{
+    const text=(x.title+' '+x.ref+' '+x.summary+' '+(x.tags||[]).join(' ')).toLowerCase();
+    return (!q||text.includes(q)) && (sf==='all'||x.status===sf) && (af==='all'||x.area===af);
+  });
+  document.getElementById('adminTableBody').innerHTML=list.map(x=>`
+    <tr>
+      <td><span class="statusBadge ${x.status==='published'?'statusPublished':'statusDraft'}">${x.status==='published'?'Publicado':'Rascunho'}</span></td>
+      <td>${x.section==='melhorias'?'Melhoria':'Bug / Correção'}</td>
+      <td>${x.area==='logistico'?'Logístico':'Risco'}</td>
+      <td><strong>${x.title}</strong></td>
+      <td>${x.ref||'-'}</td>
+      <td>${x.month||'-'}</td>
+      <td><div class="rowActions">
+        <button onclick="editAdminItem('${x.id}')">Editar</button>
+        ${x.status==='draft'
+          ? `<button class="publish" onclick="setAdminStatus('${x.id}','published')">Publicar</button>`
+          : `<button class="unpublish" onclick="setAdminStatus('${x.id}','draft')">Despublicar</button>`}
+        <button class="delete" onclick="deleteAdminItem('${x.id}')">Excluir</button>
+      </div></td>
+    </tr>`).join('');
+}
+function resetAdminForm(){
+  ['fMonth','fTitle','fSummary','fRef','fTags','fDetails','editingId'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('fSection').value='melhorias';
+  document.getElementById('fArea').value='logistico';
+  document.getElementById('formTitle').textContent='Novo chamado';
+}
+function showAdminForm(){
+  resetAdminForm();
+  document.getElementById('formPanel').classList.add('open');
+}
+function hideAdminForm(){
+  document.getElementById('formPanel').classList.remove('open');
+  resetAdminForm();
+}
+function formItem(status){
+  const existingId=document.getElementById('editingId').value;
+  const title=document.getElementById('fTitle').value.trim();
+  const month=document.getElementById('fMonth').value.trim();
+  if(!title||!month){alert('Preencha pelo menos Mês / edição e Título.');return null;}
+  return {
+    id:existingId || ('adm-'+Date.now()),
+    status,
+    section:document.getElementById('fSection').value,
+    area:document.getElementById('fArea').value,
+    month,
+    icon:document.getElementById('fSection').value==='melhorias'?'✨':'🛠️',
+    title,
+    summary:document.getElementById('fSummary').value.trim()||'Atualização em preparação.',
+    ref:document.getElementById('fRef').value.trim()||'Sem referência',
+    tags:document.getElementById('fTags').value.split(',').map(x=>x.trim()).filter(Boolean),
+    details:document.getElementById('fDetails').value.split('\n').map(x=>x.trim()).filter(Boolean)
+  };
+}
+function saveFromForm(status){
+  const item=formItem(status); if(!item)return;
+  const idx=adminItems.findIndex(x=>x.id===item.id);
+  if(idx>=0) adminItems[idx]=item; else adminItems.unshift(item);
+  saveAdminItems(); hideAdminForm();
+  alert(status==='published'?'Atualização publicada no portal.':'Rascunho salvo.');
+}
+window.editAdminItem=function(id){
+  const x=adminItems.find(i=>i.id===id); if(!x)return;
+  document.getElementById('formPanel').classList.add('open');
+  document.getElementById('formTitle').textContent='Editar chamado';
+  document.getElementById('editingId').value=x.id;
+  document.getElementById('fMonth').value=x.month||'';
+  document.getElementById('fSection').value=x.section;
+  document.getElementById('fArea').value=x.area;
+  document.getElementById('fTitle').value=x.title||'';
+  document.getElementById('fSummary').value=x.summary||'';
+  document.getElementById('fRef').value=x.ref||'';
+  document.getElementById('fTags').value=(x.tags||[]).join(', ');
+  document.getElementById('fDetails').value=(x.details||[]).join('\n');
+}
+window.setAdminStatus=function(id,status){
+  const x=adminItems.find(i=>i.id===id); if(!x)return;
+  x.status=status; saveAdminItems();
+}
+window.deleteAdminItem=function(id){
+  if(!confirm('Excluir este chamado?'))return;
+  adminItems=adminItems.filter(x=>x.id!==id); saveAdminItems();
+}
+
+
+
+
+document.getElementById('logoutAdmin').addEventListener('click',()=>{ window.location.href='novidades_apisullog_publico.html'; });
+document.getElementById('newCallBtn').addEventListener('click',showAdminForm);
+document.getElementById('cancelForm').addEventListener('click',hideAdminForm);
+document.getElementById('saveDraftAdmin').addEventListener('click',()=>saveFromForm('draft'));
+document.getElementById('publishNowAdmin').addEventListener('click',()=>saveFromForm('published'));
+document.getElementById('adminSearch').addEventListener('input',renderAdminTable);
+document.getElementById('adminStatusFilter').addEventListener('change',renderAdminTable);
+document.getElementById('adminAreaFilter').addEventListener('change',renderAdminTable);
+document.getElementById('adminOverlay').addEventListener('click',e=>{if(e.target.id==='adminOverlay')closeAdminPanel()});
+document.getElementById('loginOverlay').addEventListener('click',e=>{if(e.target.id==='loginOverlay')closeLogin()});
+
+// Public portal uses only published admin items from now on.
+updates = adminItems.filter(x=>x.status==='published').map(({id,status,...rest})=>rest);
+syncMonthSelect(); renderHistory(); updateCounters(); render();
+
+</script>
+
+
+<div><strong>Área administrativa</strong><div style="font-size:12px;color:#6b7d8d">Novidades ApisulLog</div></div></div>
+    <h2>Acesso restrito</h2>
+    <p>Somente pessoas autorizadas podem incluir, editar e publicar novas atualizações.</p>
+    <label class="loginField">E-mail corporativo
+      <input id="loginEmail" type="email" placeholder="nome@apisul.com.br">
+    </label>
+    <label class="loginField">Perfil
+      <input value="Editor de Produtos Digitais" disabled>
+    </label>
+    <div class="loginActions">
+      <button id="simulateMsLogin" class="msBtn">Entrar com Microsoft</button>
+      <button id="cancelLogin" class="cancelBtn">Cancelar</button>
+    </div>
+    <div class="portalNote">Protótipo visual: o login Microsoft é simulado nesta versão. Em produção, a autenticação deve ser feita via Microsoft Entra ID.</div>
+  </div>
+</div>
+
+<div id="adminOverlay" class="adminOverlay open" aria-hidden="false">
+  <div class="adminShell">
+    <aside class="adminSide">
+      <div><h3>Produtos Digitais</h3><small>Administração de releases</small></div>
+      <div class="adminUser"><strong id="adminUserName">Editor autorizado</strong><br><span id="adminUserEmail">editor@apisul.com.br</span><br><span>Permissão: Editor</span></div>
+      <div class="adminNav">
+        <button class="active">📋 Atualizações</button>
+        <button>🕓 Histórico</button>
+        <button>👥 Permissões</button>
+      </div>
+      <button id="logoutAdmin" class="adminLogout">Sair</button>
+    </aside>
+
+    <section class="adminMain">
+      <div class="adminHeader">
+        <div><h2>Gerenciar atualizações</h2><p>Crie chamados, revise o conteúdo e publique quando estiver pronto.</p></div>
+        <button id="newCallBtn" class="newCallBtn">+ Novo chamado</button>
+      </div>
+
+      <div class="adminHint"><strong>Fluxo sugerido:</strong> cadastre como <b>Rascunho</b>, revise o conteúdo e depois clique em <b>Publicar</b>. Somente itens publicados aparecem para os usuários no portal.</div>
+
+      <div class="adminStats">
+        <div class="adminStat"><b id="admTotal">0</b><span>Total</span></div>
+        <div class="adminStat"><b id="admPublished">0</b><span>Publicados</span></div>
+        <div class="adminStat"><b id="admDrafts">0</b><span>Rascunhos</span></div>
+        <div class="adminStat"><b id="admEditors">3</b><span>Editores autorizados</span></div>
+      </div>
+
+      <div id="formPanel" class="formPanel">
+        <h3 id="formTitle">Novo chamado</h3>
+        <div class="formGrid">
+          <label>Mês / edição
+            <input id="fMonth" placeholder="Ex.: Setembro 2026">
+          </label>
+          <label>Tipo
+            <select id="fSection"><option value="melhorias">Melhoria</option><option value="bugs">Bug / Correção</option></select>
+          </label>
+          <label>Frente
+            <select id="fArea"><option value="logistico">Logístico</option><option value="risco">Gerenciamento de Risco</option></select>
+          </label>
+          <label>Título
+            <input id="fTitle" placeholder="Título da atualização">
+          </label>
+          <label class="formFull">Resumo
+            <textarea id="fSummary" placeholder="Explique de forma curta o que mudou e o benefício para o usuário"></textarea>
+          </label>
+          <label>Referência
+            <input id="fRef" placeholder="Ex.: Bug 12345 | ATD-12345">
+          </label>
+          <label>Tags
+            <input id="fTags" placeholder="Ex.: Jornada, SMP, Alertas">
+          </label>
+          <label class="formFull">Principais entregas / detalhes
+            <textarea id="fDetails" placeholder="Uma informação por linha"></textarea>
+          </label>
+        </div>
+        <input id="editingId" type="hidden">
+        <div class="formActions">
+          <button id="saveDraftAdmin" class="saveDraftBtn">Salvar como rascunho</button>
+          <button id="publishNowAdmin" class="publishNowBtn">Publicar agora</button>
+          <button id="cancelForm" class="cancelBtn">Cancelar</button>
+        </div>
+      </div>
+
+      <div class="adminToolbar">
+        <input id="adminSearch" placeholder="Buscar chamado, ATD, tecnologia...">
+        <select id="adminStatusFilter"><option value="all">Todos os status</option><option value="published">Publicados</option><option value="draft">Rascunhos</option></select>
+        <select id="adminAreaFilter"><option value="all">Todas as frentes</option><option value="logistico">Logístico</option><option value="risco">Risco</option></select>
+      </div>
+
+      <div class="adminTableWrap">
+        <table class="adminTable">
+          <thead><tr><th>Status</th><th>Tipo</th><th>Frente</th><th>Título</th><th>Referência</th><th>Edição</th><th>Ações</th></tr></thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+
+</body>
+</html>

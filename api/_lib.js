@@ -1,0 +1,134 @@
+const crypto = require('crypto');
+
+const SECRET = process.env.JWT_SECRET || 'troque-este-segredo-no-vercel';
+const TTL = 60 * 60 * 8; // 8h
+const COOKIE = 'pn_token';
+
+const b64 = (v) => Buffer.from(v).toString('base64url');
+const hmac = (data) => crypto.createHmac('sha256', SECRET).update(data).digest('base64url');
+
+function sign(payload) {
+  const head = b64(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
+  const body = b64(JSON.stringify({ ...payload, exp: Math.floor(Date.now() / 1000) + TTL }));
+  return `${head}.${body}.${hmac(head + '.' + body)}`;
+}
+
+function verify(token) {
+  if (!token) return null;
+  const [h, b, s] = token.split('.');
+  if (!h || !b || !s) return null;
+  const expected = Buffer.from(hmac(h + '.' + b));
+  const given = Buffer.from(s);
+  if (expected.length !== given.length || !crypto.timingSafeEqual(expected, given)) return null;
+  try {
+    const p = JSON.parse(Buffer.from(b, 'base64url').toString());
+    return p.exp > Date.now() / 1000 ? p : null;
+  } catch {
+    return null;
+  }
+}
+
+function users() {
+  return [
+    { username: process.env.ADMIN_USER || 'admin', password: process.env.ADMIN_PASSWORD || 'admin123', role: 'admin' },
+    { username: process.env.PUBLIC_USER || 'usuario', password: process.env.PUBLIC_PASSWORD || 'apisul123', role: 'public' },
+  ];
+}
+
+function same(a, b) {
+  const x = crypto.createHash('sha256').update(String(a)).digest();
+  const y = crypto.createHash('sha256').update(String(b)).digest();
+  return crypto.timingSafeEqual(x, y);
+}
+
+function readCookie(req) {
+  const m = (req.headers.cookie || '').match(new RegExp('(?:^|; )' + COOKIE + '=([^;]+)'));
+  return m ? m[1] : null;
+}
+
+function currentUser(req) {
+  const auth = req.headers.authorization || '';
+  return verify(readCookie(req) || (auth.startsWith('Bearer ') ? auth.slice(7) : null));
+}
+
+function cookie(value, maxAge) {
+  return `${COOKIE}=${value}; HttpOnly; Path=/; SameSite=Strict; Max-Age=${maxAge}${process.env.VERCEL ? '; Secure' : ''}`;
+}
+
+// Persistência: PostgreSQL (Neon, Supabase ou qualquer outro) via DATABASE_URL.
+// Sem DATABASE_URL, o portal fica em modo leitura com data/updates.json.
+const DB_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+const kvReady = () => Boolean(DB_URL);
+
+let pool;
+let ready;
+function db() {
+  if (!pool) {
+    const { Pool } = require('pg');
+    pool = new Pool({ connectionString: DB_URL, ssl: { rejectUnauthorized: false }, max: 3 });
+  }
+  return pool;
+}
+
+const COLS = ['id', 'status', 'featured', 'section', 'area', 'month', 'title', 'summary', 'ref', 'tags', 'details'];
+
+async function insertAll(c, list) {
+  for (let i = 0; i < list.length; i++) {
+    const u = list[i];
+    await c.query(
+      `INSERT INTO updates (${COLS.join(',')}, position) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+      [u.id, u.status, u.featured, u.section, u.area, u.month, u.title, u.summary, u.ref, JSON.stringify(u.tags), JSON.stringify(u.details), i]
+    );
+  }
+}
+
+// Cria a tabela e carrega o conteúdo inicial apenas na primeira vez.
+function init() {
+  if (!ready) {
+    ready = (async () => {
+      const exists = (await db().query("SELECT to_regclass('public.updates') AS t")).rows[0].t;
+      if (exists) return;
+      const c = await db().connect();
+      try {
+        await c.query('BEGIN');
+        await c.query(`CREATE TABLE updates (
+          id text PRIMARY KEY, status text NOT NULL, featured boolean NOT NULL DEFAULT false,
+          section text NOT NULL, area text NOT NULL, month text NOT NULL, title text NOT NULL,
+          summary text NOT NULL DEFAULT '', ref text NOT NULL DEFAULT '',
+          tags jsonb NOT NULL DEFAULT '[]', details jsonb NOT NULL DEFAULT '[]', position int NOT NULL DEFAULT 0)`);
+        await insertAll(c, require('../data/updates.json'));
+        await c.query('COMMIT');
+      } catch (e) {
+        await c.query('ROLLBACK');
+        throw e;
+      } finally {
+        c.release();
+      }
+    })().catch((e) => { ready = null; throw e; });
+  }
+  return ready;
+}
+
+async function loadUpdates() {
+  if (!kvReady()) return require('../data/updates.json');
+  await init();
+  return (await db().query(`SELECT ${COLS.join(',')} FROM updates ORDER BY position`)).rows;
+}
+
+async function saveUpdates(list) {
+  await init();
+  const c = await db().connect();
+  try {
+    await c.query('BEGIN');
+    await c.query('DELETE FROM updates');
+    await insertAll(c, list);
+    await c.query('COMMIT');
+  } catch (e) {
+    await c.query('ROLLBACK');
+    throw e;
+  } finally {
+    c.release();
+  }
+}
+
+module.exports = { sign, verify, users, same, currentUser, cookie, kvReady, loadUpdates, saveUpdates };

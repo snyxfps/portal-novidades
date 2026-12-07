@@ -1,0 +1,376 @@
+[
+  {
+    "id": "seed-1",
+    "status": "published",
+    "featured": false,
+    "section": "melhorias",
+    "area": "logistico",
+    "month": "2026-08",
+    "title": "ChatBot Telegram",
+    "summary": "Restabelecimento do ChatBot do Telegram com melhorias de estabilidade, continuidade do serviço e segurança de configuração.",
+    "ref": "US 36377 | ATD-23413",
+    "tags": [
+      "Logístico",
+      "ChatBot"
+    ],
+    "details": [
+      "Funcionamento do ChatBot restabelecido.",
+      "Continuidade do serviço após publicações.",
+      "Adequação de configurações por ambiente e reforço de segurança."
+    ]
+  },
+  {
+    "id": "seed-2",
+    "status": "published",
+    "featured": false,
+    "section": "melhorias",
+    "area": "logistico",
+    "month": "2026-08",
+    "title": "Identificação automática de motorista com Trimble",
+    "summary": "Eventos das câmeras Trimble podem identificar e vincular automaticamente o motorista à SMP, inclusive pelo ID único da tecnologia.",
+    "ref": "US 37556 e 38624",
+    "tags": [
+      "Trimble",
+      "Automação"
+    ],
+    "details": [
+      "Identificação automática durante a viagem.",
+      "Vínculo do motorista à SMP.",
+      "Cadastro automático quando necessário.",
+      "Uso do ID Trimble como referência principal.",
+      "Tratamento para evitar cadastros e históricos duplicados."
+    ]
+  },
+  {
+    "id": "seed-3",
+    "status": "published",
+    "featured": false,
+    "section": "melhorias",
+    "area": "logistico",
+    "month": "2026-08",
+    "title": "Novos filtros na Visão Logística",
+    "summary": "Novos filtros de Região, Sub-região e Tipo de Alerta tornam a consulta de SMPs mais direcionada.",
+    "ref": "US 38450 | ATD-31957",
+    "tags": [
+      "Visão Logística",
+      "Filtros"
+    ],
+    "details": [
+      "Região e Sub-região de origem.",
+      "Região e Sub-região de destino.",
+      "Filtro por Tipo de Alerta.",
+      "Aplicação dos filtros na grade e no mapa."
+    ]
+  },
+  {
+    "id": "seed-4",
+    "status": "published",
+    "featured": true,
+    "section": "melhorias",
+    "area": "logistico",
+    "month": "2026-08",
+    "title": "Sub-faixas de Controle de Temperatura",
+    "summary": "Mais precisão no acompanhamento da temperatura, com sub-faixas configuráveis, eventos e visualização no histograma.",
+    "ref": "US 37841, 38297 e 38298",
+    "tags": [
+      "Temperatura",
+      "Monitoramento"
+    ],
+    "details": [
+      "Configuração de até 4 sub-faixas por tipo de operação.",
+      "Geração de eventos conforme tempo de permanência.",
+      "Eventos disponíveis na Consulta de Alertas e APIs.",
+      "Visualização das sub-faixas no Histograma da Gestão de Temperatura."
+    ]
+  },
+  {
+    "id": "seed-5",
+    "status": "published",
+    "featured": false,
+    "section": "melhorias",
+    "area": "logistico",
+    "month": "2026-08",
+    "title": "Evoluções na Gestão de Fretes",
+    "summary": "Novos status, notificações automáticas e atualização de ofertas em andamento deixam a gestão mais ágil e transparente.",
+    "ref": "US 37803/37820, 37026, 37068 e 37804",
+    "tags": [
+      "Fretes",
+      "WhatsApp",
+      "Status"
+    ],
+    "details": [
+      "Novos status e totalizadores.",
+      "Notificações por e-mail e WhatsApp.",
+      "Comunicação para transportador e embarcador.",
+      "Atualização de ofertas enquanto Novo ou Em Análise."
+    ]
+  },
+  {
+    "id": "seed-6",
+    "status": "published",
+    "featured": false,
+    "section": "melhorias",
+    "area": "logistico",
+    "month": "2026-08",
+    "title": "Integração MiX Telematics",
+    "summary": "Ampliação da integração com posições, eventos operacionais, Safety, fotos e vídeos.",
+    "ref": "US 38061, 38394, 38395 e 39208",
+    "tags": [
+      "MiX Telematics",
+      "Integração"
+    ],
+    "details": [
+      "Recebimento automático de posições.",
+      "Eventos operacionais e de comportamento do motorista.",
+      "Eventos Safety de câmeras.",
+      "Fotos e vídeos vinculados aos eventos.",
+      "Ajustes no conector específico da MiX."
+    ]
+  },
+  {
+    "id": "seed-7",
+    "status": "published",
+    "featured": false,
+    "section": "melhorias",
+    "area": "logistico",
+    "month": "2026-08",
+    "title": "Rastreador principal e filtro por Rastreador",
+    "summary": "Mais consistência no histórico e mais flexibilidade na consulta das posições por rastreador.",
+    "ref": "US 38058 e 38062 | ATD-27250",
+    "tags": [
+      "Rastreamento",
+      "Visão Logística"
+    ],
+    "details": [
+      "Priorização do rastreador principal no reprocessamento de histórico.",
+      "Novo filtro Rastreador na Visão Logística."
+    ]
+  },
+  {
+    "id": "seed-8",
+    "status": "published",
+    "featured": false,
+    "section": "melhorias",
+    "area": "risco",
+    "month": "2026-08",
+    "title": "Comando Solicitar PP - Imobtrack",
+    "summary": "A operação passa a poder solicitar o Ponto de Parada diretamente pelo sistema para veículos com tecnologia Imobtrack.",
+    "ref": "Melhoria 38719",
+    "tags": [
+      "Risco",
+      "Imobtrack"
+    ],
+    "details": [
+      "Disponibilização do comando Solicitar PP.",
+      "Solicitação realizada diretamente pelo sistema.",
+      "Envio do comando por meio da integração com a Imobtrack."
+    ]
+  },
+  {
+    "id": "seed-9",
+    "status": "published",
+    "featured": false,
+    "section": "melhorias",
+    "area": "risco",
+    "month": "2026-08",
+    "title": "Validação de tipo de motorista no lançamento da SMP",
+    "summary": "Cada projeto pode definir quais tipos de motorista estão autorizados a realizar o lançamento da SMP.",
+    "ref": "Melhoria 37408 | ATD-24033",
+    "tags": [
+      "Risco",
+      "SMP"
+    ],
+    "details": [
+      "Perfis permitidos por projeto.",
+      "Validação automática no lançamento.",
+      "Aplicação em Site, Integração, Pré-SMP, SMP Agendada e Relançamento."
+    ]
+  },
+  {
+    "id": "seed-10",
+    "status": "published",
+    "featured": false,
+    "section": "bugs",
+    "area": "logistico",
+    "month": "2026-08",
+    "title": "Finalização automática da SMP",
+    "summary": "Ajustamos os registros de entrada e saída dos pontos para tornar a finalização automática da viagem mais consistente.",
+    "ref": "Bug 35495 | ATD-21599",
+    "tags": [
+      "SMP",
+      "Viagem"
+    ],
+    "details": [
+      "Registro correto de saída dos pontos intermediários e do destino.",
+      "Prevenção de eventos duplicados de saída.",
+      "Finalização automática mais consistente após a saída do destino."
+    ]
+  },
+  {
+    "id": "seed-11",
+    "status": "published",
+    "featured": false,
+    "section": "bugs",
+    "area": "logistico",
+    "month": "2026-08",
+    "title": "Ordenação e agrupamento dos Painéis de Alerta",
+    "summary": "A ordenação e o agrupamento agora consideram todos os registros, inclusive os distribuídos em outras páginas.",
+    "ref": "Bug 38445 | ATD-31887",
+    "tags": [
+      "Visão Logística",
+      "Alertas"
+    ],
+    "details": [
+      "Agrupamento considerando todo o conjunto de dados.",
+      "Ordenação consistente entre páginas."
+    ]
+  },
+  {
+    "id": "seed-12",
+    "status": "published",
+    "featured": false,
+    "section": "bugs",
+    "area": "logistico",
+    "month": "2026-08",
+    "title": "Finalização de Workflows",
+    "summary": "Corrigimos cenários em que Workflows finalizados ainda permaneciam abertos no histórico e nos controles do sistema.",
+    "ref": "Bug 39089 | ATD-33504",
+    "tags": [
+      "Workflow",
+      "Integra 2.0"
+    ],
+    "details": [
+      "Conclusão e finalização alinhadas entre as etapas.",
+      "Status consistente no histórico e nos controles."
+    ]
+  },
+  {
+    "id": "seed-13",
+    "status": "published",
+    "featured": false,
+    "section": "bugs",
+    "area": "logistico",
+    "month": "2026-08",
+    "title": "Ordenação de quilometragem na Gestão de Frotas",
+    "summary": "As colunas Total KM dia Anterior e Total KM dia Atual passam a respeitar corretamente a ordenação selecionada.",
+    "ref": "Bug 38116 | ATD-30557",
+    "tags": [
+      "Gestão de Frotas",
+      "KM"
+    ],
+    "details": [
+      "Ordenação do maior para o menor.",
+      "Ordenação do menor para o maior."
+    ]
+  },
+  {
+    "id": "seed-14",
+    "status": "published",
+    "featured": false,
+    "section": "bugs",
+    "area": "risco",
+    "month": "2026-08",
+    "title": "Eventos do Integra apresentados no relatório",
+    "summary": "Corrigida a divergência entre os eventos exibidos no Checklist e aqueles apresentados no relatório.",
+    "ref": "Bug 37640 | ATD-28635",
+    "tags": [
+      "Risco",
+      "Relatório"
+    ],
+    "details": [
+      "Relatório passa a considerar corretamente os eventos desde o início efetivo do teste."
+    ]
+  },
+  {
+    "id": "seed-15",
+    "status": "published",
+    "featured": false,
+    "section": "bugs",
+    "area": "risco",
+    "month": "2026-08",
+    "title": "Alertas em área segura",
+    "summary": "Corrigimos a geração indevida de alertas para veículos localizados em áreas cadastradas como seguras.",
+    "ref": "Bug 38304 | ATD-27556",
+    "tags": [
+      "Alertas",
+      "Área Segura"
+    ],
+    "details": [
+      "Respeito à condição de área segura.",
+      "Redução de alertas e tratativas indevidas."
+    ]
+  },
+  {
+    "id": "seed-16",
+    "status": "published",
+    "featured": false,
+    "section": "bugs",
+    "area": "risco",
+    "month": "2026-08",
+    "title": "Parada após reinício de viagem",
+    "summary": "O evento anterior passa a ser encerrado corretamente após a retomada da viagem, evitando alertas desatualizados.",
+    "ref": "Bug 38858 | ATD-32118",
+    "tags": [
+      "Parada",
+      "Viagem"
+    ],
+    "details": [
+      "Encerramento adequado do evento Parada Não Informada após o reinício da viagem."
+    ]
+  },
+  {
+    "id": "seed-17",
+    "status": "published",
+    "featured": false,
+    "section": "bugs",
+    "area": "risco",
+    "month": "2026-08",
+    "title": "Eventos e vídeos Safety",
+    "summary": "Aprimoramos o recebimento de eventos e evidências Safety da tecnologia SASCAR no Integra.",
+    "ref": "Bug 38672 | ATD-32440",
+    "tags": [
+      "Safety",
+      "SASCAR"
+    ],
+    "details": [
+      "Ajustes no recebimento de eventos Safety.",
+      "Melhoria na captura e disponibilidade das evidências em vídeo."
+    ]
+  },
+  {
+    "id": "seed-18",
+    "status": "published",
+    "featured": false,
+    "section": "bugs",
+    "area": "risco",
+    "month": "2026-08",
+    "title": "Comandos de sirene Imobtrack",
+    "summary": "Corrigimos o direcionamento dos comandos de sirene conforme a configuração do veículo.",
+    "ref": "Bug 38659",
+    "tags": [
+      "Imobtrack",
+      "Comandos"
+    ],
+    "details": [
+      "Comandos passam a ser direcionados corretamente ao equipamento configurado no veículo."
+    ]
+  },
+  {
+    "id": "seed-19",
+    "status": "published",
+    "featured": false,
+    "section": "bugs",
+    "area": "risco",
+    "month": "2026-08",
+    "title": "Alteração de sensor em SMP em aprovação",
+    "summary": "Corrigimos o erro ao salvar alterações de sensor em carretas vinculadas a uma SMP em processo de aprovação.",
+    "ref": "Bug 38431 | ATD-31869",
+    "tags": [
+      "Sensor",
+      "SMP"
+    ],
+    "details": [
+      "Alterações de sensor podem ser salvas normalmente mesmo com a SMP em aprovação."
+    ]
+  }
+]

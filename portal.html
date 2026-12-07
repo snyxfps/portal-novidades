@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novidades ApisulLog</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="/assets/apisul.png" alt="Apisul"><i></i><img src="/assets/pd.png" alt="Produtos Digitais"></div>
+    <nav>
+      <a href="#novidades">Novidades</a>
+      <a href="#contato">Contato</a>
+      <span class="who" id="who"></span>
+      <button class="linkbtn" onclick="logout()">Sair</button>
+    </nav>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <div>
+      <div class="kicker" id="edLabel">Edição</div>
+      <h1>Novidades<br>ApisulLog</h1>
+      <p>O que mudou no produto, explicado pelo impacto na operação. Os detalhes técnicos ficam a um clique.</p>
+    </div>
+    <div class="counts">
+      <div><b id="cM">0</b><span>melhorias</span></div>
+      <div><b id="cB">0</b><span>correções</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="novidades">
+  <div class="editions" id="editions"></div>
+  <div class="controls">
+    <div class="seg" id="secSeg">
+      <button class="on" data-v="melhorias">Melhorias</button>
+      <button data-v="bugs">Correções</button>
+    </div>
+    <div class="seg" id="areaSeg">
+      <button class="on" data-v="all">Todas as frentes</button>
+      <button data-v="logistico">Logístico</button>
+      <button data-v="risco">Risco</button>
+    </div>
+    <input class="input search" id="q" type="search" placeholder="Buscar por palavra-chave, tecnologia ou ATD">
+  </div>
+  <div id="lead"></div>
+  <div id="list"></div>
+</main>
+
+<footer class="foot" id="contato">
+  <div class="wrap">
+    <div>
+      <strong>Novidades ApisulLog</strong>
+      <p>Para mais detalhes, fale com o time de Produtos Digitais.</p>
+      <a href="https://wa.me/555180382932" target="_blank" rel="noopener noreferrer">WhatsApp (51) 8038-2932</a>
+      <a href="mailto:growth.pd@apisul.com.br">growth.pd@apisul.com.br</a>
+    </div>
+    <div style="text-align:right;align-self:end;color:#9db9cd;font-size:13px">Grupo Apisul<br>Produtos Digitais</div>
+  </div>
+</footer>
+
+<script src="/assets/common.js"></script>
+<script>
+let items = [], month = '', section = 'melhorias', area = 'all';
+
+const slug = (u) => u.id;
+
+function render() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const inMonth = items.filter((u) => u.month === month);
+  document.getElementById('cM').textContent = inMonth.filter((u) => u.section === 'melhorias').length;
+  document.getElementById('cB').textContent = inMonth.filter((u) => u.section === 'bugs').length;
+  document.getElementById('edLabel').textContent = 'Edição de ' + monthLabel(month);
+
+  const list = inMonth.filter((u) =>
+    u.section === section && (area === 'all' || u.area === area) &&
+    (!q || [u.title, u.summary, u.ref, ...u.tags, ...u.details].join(' ').toLowerCase().includes(q)));
+
+  const feat = list.find((u) => u.featured);
+  document.getElementById('lead').innerHTML = feat && !q
+    ? `<div class="lead"><div class="kicker">Destaque da edição</div><h2>${esc(feat.title)}</h2><p>${esc(feat.summary)}</p></div>` : '';
+
+  document.getElementById('list').innerHTML = list.length ? list.map((u) => `
+    <article class="entry" id="${esc(slug(u))}">
+      <div class="meta"><span class="area ${u.section === 'bugs' ? 'kind-bugs' : ''}">${AREA[u.area]}</span>${esc(u.ref)}</div>
+      <div class="body">
+        <h3>${esc(u.title)}</h3>
+        <p>${esc(u.summary)}</p>
+        <div class="tagrow">${u.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+        <div class="det"><ul>${u.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>
+        <div class="more">
+          ${u.details.length ? `<button class="linkbtn" data-toggle="${esc(slug(u))}">Ver detalhes</button>` : ''}
+          <button class="linkbtn" data-copy="${esc(slug(u))}">Copiar link</button>
+        </div>
+      </div>
+    </article>`).join('') : '<div class="empty">Nenhuma atualização encontrada com esses filtros.</div>';
+}
+
+function renderEditions() {
+  const ms = [...new Set(items.map((u) => u.month))].sort().reverse();
+  document.getElementById('editions').innerHTML = ms.map((m) =>
+    `<button class="ed ${m === month ? 'on' : ''}" data-m="${m}">${monthLabel(m)}</button>`).join('');
+}
+
+document.getElementById('editions').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-m]'); if (!b) return;
+  month = b.dataset.m; renderEditions(); render();
+});
+function seg(id, fn) {
+  document.getElementById(id).addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#' + id + ' button').forEach((x) => x.classList.toggle('on', x === b));
+    fn(b.dataset.v); render();
+  });
+}
+seg('secSeg', (v) => (section = v));
+seg('areaSeg', (v) => (area = v));
+document.getElementById('q').addEventListener('input', render);
+document.getElementById('list').addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-toggle]');
+  if (t) {
+    const row = document.getElementById(t.dataset.toggle);
+    row.classList.toggle('open');
+    t.textContent = row.classList.contains('open') ? 'Ocultar detalhes' : 'Ver detalhes';
+  }
+  const c = e.target.closest('[data-copy]');
+  if (c) {
+    const url = location.href.split('#')[0] + '#' + c.dataset.copy;
+    try { await navigator.clipboard.writeText(url); c.textContent = 'Link copiado'; } catch { prompt('Copie o link:', url); }
+    setTimeout(() => (c.textContent = 'Copiar link'), 1800);
+  }
+});
+
+(async () => {
+  const me = await guard();
+  if (!me) return;
+  document.getElementById('who').textContent = me.username;
+  if (me.role === 'admin') document.querySelector('.top nav').insertAdjacentHTML('afterbegin', '<a href="/admin">Painel admin</a>');
+  try { items = (await api('updates')).items; } catch { items = []; }
+  month = [...new Set(items.map((u) => u.month))].sort().reverse()[0] || '';
+
+  // Link direto para uma atualização
+  const target = items.find((u) => u.id === decodeURIComponent(location.hash.slice(1)));
+  if (target) { month = target.month; section = target.section; area = 'all'; }
+  document.querySelectorAll('#secSeg button').forEach((b) => b.classList.toggle('on', b.dataset.v === section));
+  renderEditions(); render();
+  if (target) {
+    const row = document.getElementById(target.id);
+    if (row) { row.classList.add('open', 'flash'); row.scrollIntoView({ block: 'center' }); }
+  }
+})();
+</script>
+</body>
+</html>
