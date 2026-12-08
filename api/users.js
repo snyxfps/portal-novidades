@@ -1,4 +1,4 @@
-const { currentUser, kvReady, users, listDbUsers, createDbUser, setDbPassword, deleteDbUser } = require('./_lib');
+const { currentUser, kvReady, users, listDbUsers, createDbUser, setDbPassword, setDbRole, deleteDbUser } = require('./_lib');
 
 const NAME = /^[a-zA-Z0-9._-]{3,32}$/;
 
@@ -29,9 +29,15 @@ module.exports = async (req, res) => {
     }
     if (req.method === 'PUT') {
       const username = String(body.username || '');
+      if (builtin.includes(username.toLowerCase())) return res.status(400).json({ error: 'Essa conta é definida na Vercel (variáveis de ambiente).' });
+      if (body.role !== undefined) {
+        if (!['admin', 'public'].includes(body.role)) return res.status(400).json({ error: 'Perfil inválido.' });
+        if (username.toLowerCase() === String(me.sub).toLowerCase()) return res.status(400).json({ error: 'Você não pode alterar o próprio perfil.' });
+        const n = await setDbRole(username, body.role);
+        return n ? res.status(200).json({ ok: true }) : res.status(404).json({ error: 'Usuário não encontrado.' });
+      }
       const password = String(body.password || '');
       if (password.length < 8) return res.status(400).json({ error: 'A senha precisa ter ao menos 8 caracteres.' });
-      if (builtin.includes(username.toLowerCase())) return res.status(400).json({ error: 'Essa conta é definida na Vercel (variáveis de ambiente).' });
       const n = await setDbPassword(username, password);
       return n ? res.status(200).json({ ok: true }) : res.status(404).json({ error: 'Usuário não encontrado.' });
     }

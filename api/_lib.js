@@ -173,9 +173,13 @@ async function setDbPassword(username, password) {
   await initUsers();
   return (await db().query('UPDATE app_users SET password_hash = $2 WHERE lower(username) = lower($1)', [username, hashPassword(password)])).rowCount;
 }
+async function setDbRole(username, role) {
+  await initUsers();
+  return (await db().query('UPDATE app_users SET role = $2 WHERE lower(username) = lower($1)', [username, role])).rowCount;
+}
 async function deleteDbUser(username) {
   await initUsers();
   return (await db().query('DELETE FROM app_users WHERE lower(username) = lower($1)', [username])).rowCount;
 }
 
-module.exports = { sign, verify, users, same, currentUser, cookie, kvReady, loadUpdates, saveUpdates, findDbUser, listDbUsers, createDbUser, setDbPassword, deleteDbUser };
+module.exports = { sign, verify, users, same, currentUser, cookie, kvReady, loadUpdates, saveUpdates, findDbUser, listDbUsers, createDbUser, setDbPassword, setDbRole, deleteDbUser };
