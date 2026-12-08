@@ -3,154 +3,222 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Novidades ApisulLog</title>
+<title>Novidades ApisulLog | Portal</title>
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand"><img src="/assets/apisul.png" alt="Apisul"><i></i><img src="/assets/pd.png" alt="Produtos Digitais"></div>
-    <nav>
+
+<header class="topbar">
+  <div class="topin">
+    <div class="logos">
+      <img class="apisul" src="/assets/apisul.png" alt="Apisul">
+      <div class="divider"></div>
+      <img class="pd" src="/assets/pd.png" alt="Produtos Digitais">
+    </div>
+    <nav class="nav" id="nav">
+      <a href="#inicio">Início</a>
       <a href="#novidades">Novidades</a>
-      <a href="#contato">Contato</a>
+      <a href="#historico">Histórico de versões</a>
       <span class="who" id="who"></span>
       <button class="linkbtn" onclick="logout()">Sair</button>
     </nav>
   </div>
 </header>
 
-<section class="intro">
-  <div class="wrap">
+<section id="inicio" class="hero">
+  <div class="heroIn">
     <div>
-      <div class="kicker" id="edLabel">Edição</div>
+      <span class="eyebrow">Produtos Digitais Apisul</span>
       <h1>Novidades<br>ApisulLog</h1>
-      <p>O que mudou no produto, explicado pelo impacto na operação. Os detalhes técnicos ficam a um clique.</p>
+      <p>Uma experiência mais simples para acompanhar evoluções, melhorias e correções do produto, com foco no impacto para a operação.</p>
     </div>
-    <div class="counts">
-      <div><b id="cM">0</b><span>melhorias</span></div>
-      <div><b id="cB">0</b><span>correções</span></div>
+    <div class="heroPanel">
+      <span style="font-size:12px;color:#9fe8ef;text-transform:uppercase;font-weight:900">Atualização atual</span>
+      <b id="heroMonth">—</b>
+      <span style="color:#c8dbe8">Conteúdo organizado para leitura rápida, com detalhes sob demanda.</span>
+      <div class="heroStats heroStatsTwo">
+        <div><strong id="countMelhorias">0</strong><span>Melhorias</span></div>
+        <div><strong id="countCorrecoes">0</strong><span>Correções</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<main class="wrap" id="novidades">
-  <div class="editions" id="editions"></div>
-  <div class="controls">
-    <div class="seg" id="secSeg">
-      <button class="on" data-v="melhorias">Melhorias</button>
-      <button data-v="bugs">Correções</button>
-    </div>
-    <div class="seg" id="areaSeg">
-      <button class="on" data-v="all">Todas as frentes</button>
-      <button data-v="logistico">Logístico</button>
-      <button data-v="risco">Risco</button>
-    </div>
-    <input class="input search" id="q" type="search" placeholder="Buscar por palavra-chave, tecnologia ou ATD">
+<main id="novidades" class="wrap">
+  <div class="toolbar">
+    <label class="search">🔎 <input id="search" placeholder="Buscar por palavra-chave, tecnologia ou ATD..."></label>
+    <select id="month" class="select"></select>
   </div>
-  <div id="lead"></div>
-  <div id="list"></div>
+
+  <div class="mainTabs">
+    <button class="mainTab active" data-section="melhorias">✨ Melhorias</button>
+    <button class="mainTab" data-section="bugs">🛠️ Bugs / Correções</button>
+  </div>
+
+  <div class="subfilters">
+    <button class="subfilter active" data-area="all">Todos</button>
+    <button class="subfilter" data-area="logistico">🚚 Logístico</button>
+    <button class="subfilter" data-area="risco">🛡️ Risco</button>
+  </div>
+
+  <div id="highlight"></div>
+
+  <div class="sectionHead">
+    <div>
+      <h2 id="sectionTitle">Melhorias <span class="latestRibbon">● MAIS RECENTE</span></h2>
+      <p id="sectionSub">Novas funcionalidades e evoluções que chegaram ao produto.</p>
+    </div>
+  </div>
+
+  <div id="grid" class="grid"></div>
+
+  <section id="historico" class="timeline">
+    <h3>Histórico de versões</h3>
+    <p class="lead">Navegue pelas edições publicadas.</p>
+    <div id="historyGrid" class="historyGrid"></div>
+  </section>
 </main>
 
-<footer class="foot" id="contato">
-  <div class="wrap">
+<footer class="footer">
+  <div class="footerIn footerContact">
     <div>
       <strong>Novidades ApisulLog</strong>
-      <p>Para mais detalhes, fale com o time de Produtos Digitais.</p>
-      <a href="https://wa.me/555180382932" target="_blank" rel="noopener noreferrer">WhatsApp (51) 8038-2932</a>
-      <a href="mailto:growth.pd@apisul.com.br">growth.pd@apisul.com.br</a>
+      <div style="color:#b9d0df;font-size:13px;margin-top:4px">Produtos Digitais · Grupo Apisul</div>
+      <p class="contactIntro">Para mais detalhes, entre em contato com o time de Produtos Digitais:</p>
+      <div class="contactLinks">
+        <a class="whatsappBtn" href="https://wa.me/555180382932" target="_blank" rel="noopener noreferrer" aria-label="Falar com Produtos Digitais pelo WhatsApp">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path fill="currentColor" d="M19.11 17.21c-.26-.13-1.55-.76-1.79-.85-.24-.09-.41-.13-.59.13-.17.26-.67.85-.83 1.02-.15.17-.3.2-.56.07-.26-.13-1.09-.4-2.08-1.29-.77-.69-1.29-1.54-1.44-1.8-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.46.13-.15.17-.26.26-.43.09-.17.04-.33-.02-.46-.07-.13-.59-1.42-.81-1.94-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.46.07-.7.33-.24.26-.92.89-.92 2.18 0 1.29.94 2.53 1.07 2.7.13.17 1.85 2.83 4.48 3.97.63.27 1.11.43 1.49.55.63.2 1.2.17 1.65.1.5-.07 1.55-.63 1.77-1.24.22-.61.22-1.13.15-1.24-.06-.11-.24-.17-.5-.3z"/>
+            <path fill="currentColor" d="M16.03 3.2A12.6 12.6 0 0 0 5.2 22.24L3.4 28.8l6.71-1.76a12.6 12.6 0 1 0 5.92-23.84zm0 22.9c-1.89 0-3.74-.51-5.35-1.47l-.38-.23-3.98 1.04 1.06-3.88-.25-.4a10.28 10.28 0 1 1 8.9 4.94z"/>
+          </svg>
+          <span>WhatsApp: (51) 8038-2932</span>
+        </a>
+        <a class="emailBtn" href="mailto:growth.pd@apisul.com.br" aria-label="Enviar e-mail para Produtos Digitais">
+          <span class="mailIcon">✉</span>
+          <span>growth.pd@apisul.com.br</span>
+        </a>
+      </div>
     </div>
-    <div style="text-align:right;align-self:end;color:#9db9cd;font-size:13px">Grupo Apisul<br>Produtos Digitais</div>
+    <div class="footerBrandText">
+      <strong>GRUPO APISUL</strong>
+      <span>produtos digitais</span>
+    </div>
   </div>
 </footer>
 
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="modalCard">
+    <div class="modalHead">
+      <div><div id="modalBadge"></div><h2 id="modalTitle" style="margin:9px 0 0"></h2></div>
+      <button id="closeModal" class="close">✕</button>
+    </div>
+    <div id="modalBody" class="modalBody"></div>
+  </div>
+</div>
+
 <script src="/assets/common.js"></script>
 <script>
-let items = [], month = '', section = 'melhorias', area = 'all';
+let updates = [], currentSection = 'melhorias', currentArea = 'all', currentMonth = '';
+const $ = (id) => document.getElementById(id);
+const months = () => [...new Set(updates.map((u) => u.month))].sort().reverse();
 
-const slug = (u) => u.id;
-
+function updateCounters() {
+  $('countMelhorias').textContent = updates.filter((u) => u.month === currentMonth && u.section === 'melhorias').length;
+  $('countCorrecoes').textContent = updates.filter((u) => u.month === currentMonth && u.section === 'bugs').length;
+  $('heroMonth').textContent = currentMonth ? monthLabel(currentMonth) : '—';
+}
+function renderHistory() {
+  $('historyGrid').innerHTML = months().map((m, i) => `
+    <button class="historyCard ${m === currentMonth ? 'active' : ''}" data-m="${m}">
+      <strong>${monthLabel(m)} ${i === 0 ? '<span class="latestRibbon">MAIS RECENTE</span>' : ''}</strong>
+      <span>${updates.filter((u) => u.month === m).length} atualizações publicadas</span>
+    </button>`).join('');
+}
+function syncMonthSelect() {
+  $('month').innerHTML = months().map((m) => `<option value="${m}" ${m === currentMonth ? 'selected' : ''}>${monthLabel(m)}</option>`).join('');
+}
+function selectMonth(m) {
+  currentMonth = m; $('month').value = m;
+  renderHistory(); updateCounters(); render();
+  window.scrollTo({ top: $('novidades').offsetTop - 70, behavior: 'smooth' });
+}
 function render() {
-  const q = document.getElementById('q').value.trim().toLowerCase();
-  const inMonth = items.filter((u) => u.month === month);
-  document.getElementById('cM').textContent = inMonth.filter((u) => u.section === 'melhorias').length;
-  document.getElementById('cB').textContent = inMonth.filter((u) => u.section === 'bugs').length;
-  document.getElementById('edLabel').textContent = 'Edição de ' + monthLabel(month);
+  const term = $('search').value.trim().toLowerCase();
+  const list = updates.filter((u) => u.month === currentMonth && u.section === currentSection &&
+    (currentArea === 'all' || u.area === currentArea) &&
+    (!term || [u.title, u.summary, u.tags.join(' '), u.ref, u.details.join(' ')].join(' ').toLowerCase().includes(term)));
 
-  const list = inMonth.filter((u) =>
-    u.section === section && (area === 'all' || u.area === area) &&
-    (!q || [u.title, u.summary, u.ref, ...u.tags, ...u.details].join(' ').toLowerCase().includes(q)));
+  const feat = updates.find((u) => u.month === currentMonth && u.featured);
+  $('highlight').innerHTML = feat && !term ? `
+    <section class="highlight singleHighlight"><div class="feature">
+      <span class="mini">DESTAQUE DO CICLO</span><h3>${esc(feat.title)}</h3><p>${esc(feat.summary)}</p>
+    </div></section>` : '';
 
-  const feat = list.find((u) => u.featured);
-  document.getElementById('lead').innerHTML = feat && !q
-    ? `<div class="lead"><div class="kicker">Destaque da edição</div><h2>${esc(feat.title)}</h2><p>${esc(feat.summary)}</p></div>` : '';
-
-  document.getElementById('list').innerHTML = list.length ? list.map((u) => `
-    <article class="entry" id="${esc(slug(u))}">
-      <div class="meta"><span class="area ${u.section === 'bugs' ? 'kind-bugs' : ''}">${AREA[u.area]}</span>${esc(u.ref)}</div>
-      <div class="body">
-        <h3>${esc(u.title)}</h3>
-        <p>${esc(u.summary)}</p>
-        <div class="tagrow">${u.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-        <div class="det"><ul>${u.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>
-        <div class="more">
-          ${u.details.length ? `<button class="linkbtn" data-toggle="${esc(slug(u))}">Ver detalhes</button>` : ''}
-          <button class="linkbtn" data-copy="${esc(slug(u))}">Copiar link</button>
-        </div>
-      </div>
-    </article>`).join('') : '<div class="empty">Nenhuma atualização encontrada com esses filtros.</div>';
+  if (!list.length) { $('grid').innerHTML = '<div class="empty">Nenhuma atualização encontrada com esses filtros.</div>'; return; }
+  $('grid').innerHTML = list.map((u) => `
+    <article class="card">
+      <div class="cardTop"><div class="icon">${iconOf(u)}</div><span class="badge ${u.section === 'melhorias' ? 'new' : 'fix'}">${u.section === 'melhorias' ? 'NOVO' : 'CORRIGIDO'}</span></div>
+      <h3>${esc(u.title)}</h3><p>${esc(u.summary)}</p>
+      <div class="tags">${u.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      <div class="meta">${esc(u.ref)}</div>
+      <button class="detailsBtn" data-open="${esc(u.id)}">Ver detalhes →</button>
+      <div class="permalink" data-copy="${esc(u.id)}">🔗 Copiar link desta atualização</div>
+    </article>`).join('');
+}
+function openUpdate(id, push = true) {
+  const u = updates.find((x) => x.id === id); if (!u) return;
+  $('modalBadge').innerHTML = `<span class="badge ${u.section === 'melhorias' ? 'new' : 'fix'}">${u.section === 'melhorias' ? 'MELHORIA' : 'CORREÇÃO'}</span>`;
+  $('modalTitle').textContent = u.title;
+  $('modalBody').innerHTML = `<p style="font-size:16px;line-height:1.6;color:#4c6578">${esc(u.summary)}</p>
+    <h3>Principais entregas</h3><ul>${u.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
+    <div class="refbox"><strong>Referência:</strong> ${esc(u.ref)}<br><strong>Frente:</strong> ${AREA[u.area]}<br><strong>Edição:</strong> ${monthLabel(u.month)}</div>
+    <div class="permalink" data-copy="${esc(u.id)}">🔗 Copiar URL individual</div>`;
+  $('modal').classList.add('open');
+  if (push) history.replaceState(null, '', '#update=' + encodeURIComponent(id));
+}
+async function copyLink(id) {
+  const url = location.href.split('#')[0] + '#update=' + encodeURIComponent(id);
+  try { await navigator.clipboard.writeText(url); alert('Link copiado!'); } catch { prompt('Copie o link:', url); }
+}
+function closeModal() {
+  $('modal').classList.remove('open');
+  if (location.hash.startsWith('#update=')) history.replaceState(null, '', location.pathname + location.search);
 }
 
-function renderEditions() {
-  const ms = [...new Set(items.map((u) => u.month))].sort().reverse();
-  document.getElementById('editions').innerHTML = ms.map((m) =>
-    `<button class="ed ${m === month ? 'on' : ''}" data-m="${m}">${monthLabel(m)}</button>`).join('');
-}
-
-document.getElementById('editions').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-m]'); if (!b) return;
-  month = b.dataset.m; renderEditions(); render();
+document.addEventListener('click', (e) => {
+  const o = e.target.closest('[data-open]'); if (o) openUpdate(o.dataset.open);
+  const c = e.target.closest('[data-copy]'); if (c) copyLink(c.dataset.copy);
+  const h = e.target.closest('[data-m]'); if (h) selectMonth(h.dataset.m);
 });
-function seg(id, fn) {
-  document.getElementById(id).addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    document.querySelectorAll('#' + id + ' button').forEach((x) => x.classList.toggle('on', x === b));
-    fn(b.dataset.v); render();
-  });
-}
-seg('secSeg', (v) => (section = v));
-seg('areaSeg', (v) => (area = v));
-document.getElementById('q').addEventListener('input', render);
-document.getElementById('list').addEventListener('click', async (e) => {
-  const t = e.target.closest('[data-toggle]');
-  if (t) {
-    const row = document.getElementById(t.dataset.toggle);
-    row.classList.toggle('open');
-    t.textContent = row.classList.contains('open') ? 'Ocultar detalhes' : 'Ver detalhes';
-  }
-  const c = e.target.closest('[data-copy]');
-  if (c) {
-    const url = location.href.split('#')[0] + '#' + c.dataset.copy;
-    try { await navigator.clipboard.writeText(url); c.textContent = 'Link copiado'; } catch { prompt('Copie o link:', url); }
-    setTimeout(() => (c.textContent = 'Copiar link'), 1800);
-  }
-});
+document.querySelectorAll('.mainTab').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.mainTab').forEach((x) => x.classList.remove('active')); b.classList.add('active');
+  currentSection = b.dataset.section;
+  $('sectionTitle').innerHTML = (currentSection === 'melhorias' ? 'Melhorias' : 'Bugs / Correções') + ' <span class="latestRibbon">● MAIS RECENTE</span>';
+  $('sectionSub').textContent = currentSection === 'melhorias' ? 'Novas funcionalidades e evoluções que chegaram ao produto.' : 'Principais correções com impacto percebido na operação.';
+  render();
+}));
+document.querySelectorAll('.subfilter').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.subfilter').forEach((x) => x.classList.remove('active')); b.classList.add('active');
+  currentArea = b.dataset.area; render();
+}));
+$('search').addEventListener('input', render);
+$('month').addEventListener('change', (e) => selectMonth(e.target.value));
+$('closeModal').addEventListener('click', closeModal);
+$('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
 (async () => {
   const me = await guard();
   if (!me) return;
-  document.getElementById('who').textContent = me.username;
-  if (me.role === 'admin') document.querySelector('.top nav').insertAdjacentHTML('afterbegin', '<a href="/admin">Painel admin</a>');
-  try { items = (await api('updates')).items; } catch { items = []; }
-  month = [...new Set(items.map((u) => u.month))].sort().reverse()[0] || '';
-
-  // Link direto para uma atualização
-  const target = items.find((u) => u.id === decodeURIComponent(location.hash.slice(1)));
-  if (target) { month = target.month; section = target.section; area = 'all'; }
-  document.querySelectorAll('#secSeg button').forEach((b) => b.classList.toggle('on', b.dataset.v === section));
-  renderEditions(); render();
-  if (target) {
-    const row = document.getElementById(target.id);
-    if (row) { row.classList.add('open', 'flash'); row.scrollIntoView({ block: 'center' }); }
+  $('who').textContent = me.username;
+  if (me.role === 'admin') $('nav').insertAdjacentHTML('afterbegin', '<a href="/admin">Painel admin</a>');
+  try { updates = (await api('updates')).items; } catch { updates = []; }
+  currentMonth = months()[0] || '';
+  syncMonthSelect(); renderHistory(); updateCounters(); render();
+  if (location.hash.startsWith('#update=')) {
+    const id = decodeURIComponent(location.hash.slice(8));
+    const u = updates.find((x) => x.id === id);
+    if (u) { currentMonth = u.month; syncMonthSelect(); renderHistory(); updateCounters(); render(); openUpdate(id, false); }
   }
 })();
 </script>

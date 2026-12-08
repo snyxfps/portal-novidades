@@ -33,3 +33,7 @@ async function logout() {
   await api('me', { method: 'DELETE' }).catch(() => {});
   location.replace('/');
 }
+
+// Ícones do layout (o banco guarda só o conteúdo; ícone vem do tipo ou da lista abaixo)
+const SEED_ICONS = {"seed-1":"🤖","seed-2":"👤","seed-3":"🗺️","seed-4":"🌡️","seed-5":"🚚","seed-6":"🔌","seed-7":"📍","seed-8":"📡","seed-9":"🛡️","seed-10":"✅","seed-11":"📊","seed-12":"🔄","seed-13":"📏","seed-14":"📋","seed-15":"🧭","seed-16":"⏱️","seed-17":"🎥","seed-18":"📣","seed-19":"🔧"};
+const iconOf = (u) => SEED_ICONS[u.id] || (u.section === 'melhorias' ? '✨' : '🛠️');

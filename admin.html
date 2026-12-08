@@ -3,162 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Administração · Novidades ApisulLog</title>
+<title>Novidades ApisulLog | Administração</title>
 <link rel="stylesheet" href="/assets/style.css">
 </head>
-<body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand"><img src="/assets/apisul.png" alt="Apisul"><i></i><img src="/assets/pd.png" alt="Produtos Digitais"></div>
-    <nav>
-      <a href="/portal">Ver portal</a>
-      <span class="who" id="who"></span>
-      <button class="linkbtn" onclick="logout()">Sair</button>
-    </nav>
-  </div>
-</header>
-
-<section class="adm-head">
-  <div class="wrap">
-    <div>
-      <div class="kicker">Administração</div>
-      <h1>Atualizações</h1>
+<body class="pageAdmin">
+<div class="adminShell">
+  <aside class="adminSide">
+    <div><h3>Produtos Digitais</h3><small>Administração de releases</small></div>
+    <div class="adminUser"><strong id="adminUserName">—</strong><br><span>Permissão: Administrador</span></div>
+    <div class="adminNav">
+      <button class="active">📋 Atualizações</button>
+      <a href="/portal">🌐 Ver portal</a>
     </div>
-    <button class="btn" id="novo">Nova atualização</button>
-  </div>
-</section>
+    <button class="adminLogout" onclick="logout()">Sair</button>
+  </aside>
 
-<main class="wrap">
-  <div class="notice" id="notice" hidden>O armazenamento ainda não está configurado: as alterações não serão salvas. Defina a variável DATABASE_URL (PostgreSQL) na Vercel (veja o README).</div>
-  <div class="stats">
-    <div><b id="sT">0</b><span>no total</span></div>
-    <div><b id="sP">0</b><span>publicadas</span></div>
-    <div><b id="sD">0</b><span>rascunhos</span></div>
-  </div>
-  <div class="tools">
-    <input class="input search" id="q" type="search" placeholder="Buscar por título, referência ou tag">
-    <select class="input" id="fs"><option value="all">Todos os status</option><option value="published">Publicadas</option><option value="draft">Rascunhos</option></select>
-    <select class="input" id="fa"><option value="all">Todas as frentes</option><option value="logistico">Logístico</option><option value="risco">Risco</option></select>
-  </div>
-  <div class="tablewrap">
-    <table>
-      <thead><tr><th>Status</th><th>Atualização</th><th>Tipo</th><th>Edição</th><th></th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </div>
-</main>
+  <section class="adminMain">
+    <div class="adminHeader">
+      <div><h2>Gerenciar atualizações</h2><p>Crie chamados, revise o conteúdo e publique quando estiver pronto.</p></div>
+      <button id="newCallBtn" class="newCallBtn">+ Novo chamado</button>
+    </div>
 
-<div class="drawer-bg" id="bg">
-  <form class="drawer" id="form">
-    <h2 id="ft">Nova atualização</h2>
-    <div class="form">
-      <label class="field">Edição<input id="fMonth" type="month" required></label>
-      <label class="field">Tipo<select id="fSection"><option value="melhorias">Melhoria</option><option value="bugs">Correção</option></select></label>
-      <label class="field">Frente<select id="fArea"><option value="logistico">Logístico</option><option value="risco">Gerenciamento de Risco</option></select></label>
-      <label class="field">Referência<input id="fRef" placeholder="Bug 12345 | ATD-12345"></label>
-      <label class="field full">Título<input id="fTitle" required maxlength="200"></label>
-      <label class="field full">Resumo<textarea id="fSummary" placeholder="O que mudou e qual o benefício para quem usa"></textarea></label>
-      <label class="field full">Tags (separadas por vírgula)<input id="fTags" placeholder="SMP, Alertas"></label>
-      <label class="field full">Detalhes (um por linha)<textarea id="fDetails"></textarea></label>
-      <label class="check full"><input type="checkbox" id="fFeat"> Destacar no topo da edição</label>
+    <div class="notice" id="notice" hidden>O banco de dados ainda não está configurado (variável <b>DATABASE_URL</b>): as alterações não serão salvas.</div>
+    <div class="adminHint"><strong>Fluxo sugerido:</strong> cadastre como <b>Rascunho</b>, revise o conteúdo e depois clique em <b>Publicar</b>. Somente itens publicados aparecem para os usuários no portal.</div>
+
+    <div class="adminStats">
+      <div class="adminStat"><b id="admTotal">0</b><span>Total</span></div>
+      <div class="adminStat"><b id="admPublished">0</b><span>Publicados</span></div>
+      <div class="adminStat"><b id="admDrafts">0</b><span>Rascunhos</span></div>
     </div>
-    <div class="foot-actions">
-      <button type="button" class="btn" data-save="published">Publicar</button>
-      <button type="button" class="btn ghost" data-save="draft">Salvar rascunho</button>
-      <button type="button" class="btn ghost" id="cancel">Cancelar</button>
+
+    <div id="formPanel" class="formPanel">
+      <h3 id="formTitle">Novo chamado</h3>
+      <div class="formGrid">
+        <label>Mês / edição<input id="fMonth" type="month" required></label>
+        <label>Tipo<select id="fSection"><option value="melhorias">Melhoria</option><option value="bugs">Bug / Correção</option></select></label>
+        <label>Frente<select id="fArea"><option value="logistico">Logístico</option><option value="risco">Gerenciamento de Risco</option></select></label>
+        <label>Título<input id="fTitle" placeholder="Título da atualização" maxlength="200"></label>
+        <label class="formFull">Resumo<textarea id="fSummary" placeholder="Explique de forma curta o que mudou e o benefício para o usuário"></textarea></label>
+        <label>Referência<input id="fRef" placeholder="Ex.: Bug 12345 | ATD-12345"></label>
+        <label>Tags<input id="fTags" placeholder="Ex.: Jornada, SMP, Alertas"></label>
+        <label class="formFull">Principais entregas / detalhes<textarea id="fDetails" placeholder="Uma informação por linha"></textarea></label>
+        <label class="checkRow formFull"><input type="checkbox" id="fFeat"> Destacar no topo da edição</label>
+      </div>
+      <input id="editingId" type="hidden">
+      <div class="formActions">
+        <button id="saveDraftAdmin" class="saveDraftBtn">Salvar como rascunho</button>
+        <button id="publishNowAdmin" class="publishNowBtn">Publicar agora</button>
+        <button id="cancelForm" class="cancelBtn">Cancelar</button>
+      </div>
     </div>
-    <div class="err" id="ferr"></div>
-  </form>
+
+    <div class="adminToolbar">
+      <input id="adminSearch" placeholder="Buscar chamado, ATD, tecnologia...">
+      <select id="adminStatusFilter"><option value="all">Todos os status</option><option value="published">Publicados</option><option value="draft">Rascunhos</option></select>
+      <select id="adminAreaFilter"><option value="all">Todas as frentes</option><option value="logistico">Logístico</option><option value="risco">Risco</option></select>
+    </div>
+
+    <div class="adminTableWrap">
+      <table class="adminTable">
+        <thead><tr><th>Status</th><th>Tipo</th><th>Frente</th><th>Título</th><th>Referência</th><th>Edição</th><th>Ações</th></tr></thead>
+        <tbody id="adminTableBody"></tbody>
+      </table>
+    </div>
+  </section>
 </div>
 
 <script src="/assets/common.js"></script>
 <script>
-let items = [], writable = true, editing = null;
+let items = [];
 const $ = (id) => document.getElementById(id);
 
 async function persist(next) {
-  try {
-    const res = await api('updates', { method: 'PUT', body: { items: next } });
-    items = res.items; render(); return true;
-  } catch (e) { alert(e.message); return false; }
+  try { items = (await api('updates', { method: 'PUT', body: { items: next } })).items; renderTable(); return true; }
+  catch (e) { alert(e.message); return false; }
 }
 
-function render() {
-  const q = $('q').value.trim().toLowerCase(), fs = $('fs').value, fa = $('fa').value;
-  $('sT').textContent = items.length;
-  $('sP').textContent = items.filter((i) => i.status === 'published').length;
-  $('sD').textContent = items.filter((i) => i.status === 'draft').length;
-  const list = items.filter((i) =>
-    (!q || [i.title, i.ref, i.summary, ...i.tags].join(' ').toLowerCase().includes(q)) &&
-    (fs === 'all' || i.status === fs) && (fa === 'all' || i.area === fa))
-    .sort((a, b) => b.month.localeCompare(a.month));
-  $('rows').innerHTML = list.length ? list.map((i) => `
+function renderTable() {
+  $('admTotal').textContent = items.length;
+  $('admPublished').textContent = items.filter((x) => x.status === 'published').length;
+  $('admDrafts').textContent = items.filter((x) => x.status === 'draft').length;
+  const q = $('adminSearch').value.toLowerCase(), sf = $('adminStatusFilter').value, af = $('adminAreaFilter').value;
+  const list = items.filter((x) => (!q || [x.title, x.ref, x.summary, ...x.tags].join(' ').toLowerCase().includes(q)) &&
+    (sf === 'all' || x.status === sf) && (af === 'all' || x.area === af));
+  $('adminTableBody').innerHTML = list.length ? list.map((x) => `
     <tr>
-      <td><span class="st ${i.status === 'published' ? 'pub' : 'draft'}">${i.status === 'published' ? 'Publicada' : 'Rascunho'}</span></td>
-      <td><strong>${esc(i.title)}</strong>${i.featured ? ' <span class="sub">· destaque</span>' : ''}<div class="sub">${esc(i.ref || 'Sem referência')}</div></td>
-      <td>${SECAO[i.section]}<div class="sub">${AREA[i.area]}</div></td>
-      <td>${monthLabel(i.month)}</td>
-      <td><div class="acts">
-        <button class="btn ghost small" data-edit="${esc(i.id)}">Editar</button>
-        <button class="btn ghost small" data-toggle="${esc(i.id)}">${i.status === 'published' ? 'Despublicar' : 'Publicar'}</button>
-        <button class="btn danger small" data-del="${esc(i.id)}">Excluir</button>
+      <td><span class="statusBadge ${x.status === 'published' ? 'statusPublished' : 'statusDraft'}">${x.status === 'published' ? 'Publicado' : 'Rascunho'}</span></td>
+      <td>${SECAO[x.section] === 'Correção' ? 'Bug / Correção' : 'Melhoria'}</td>
+      <td>${x.area === 'logistico' ? 'Logístico' : 'Risco'}</td>
+      <td><strong>${esc(x.title)}</strong>${x.featured ? ' <small>(destaque)</small>' : ''}</td>
+      <td>${esc(x.ref || '-')}</td>
+      <td>${monthLabel(x.month)}</td>
+      <td><div class="rowActions">
+        <button data-edit="${esc(x.id)}">Editar</button>
+        ${x.status === 'draft'
+          ? `<button class="publish" data-status="published" data-id="${esc(x.id)}">Publicar</button>`
+          : `<button class="unpublish" data-status="draft" data-id="${esc(x.id)}">Despublicar</button>`}
+        <button class="delete" data-del="${esc(x.id)}">Excluir</button>
       </div></td>
-    </tr>`).join('') : '<tr><td colspan="5" class="empty">Nada por aqui.</td></tr>';
+    </tr>`).join('') : '<tr><td colspan="7" style="text-align:center;color:#66798c;padding:28px">Nenhum chamado encontrado.</td></tr>';
 }
 
-function openForm(i) {
-  editing = i ? i.id : null;
-  $('ft').textContent = i ? 'Editar atualização' : 'Nova atualização';
-  $('fMonth').value = i ? i.month : new Date().toISOString().slice(0, 7);
-  $('fSection').value = i ? i.section : 'melhorias';
-  $('fArea').value = i ? i.area : 'logistico';
-  $('fRef').value = i ? i.ref : '';
-  $('fTitle').value = i ? i.title : '';
-  $('fSummary').value = i ? i.summary : '';
-  $('fTags').value = i ? i.tags.join(', ') : '';
-  $('fDetails').value = i ? i.details.join('\n') : '';
-  $('fFeat').checked = i ? i.featured : false;
-  $('ferr').textContent = '';
-  $('bg').classList.add('open');
-  $('fTitle').focus();
+function resetForm() {
+  ['fMonth', 'fTitle', 'fSummary', 'fRef', 'fTags', 'fDetails', 'editingId'].forEach((id) => ($(id).value = ''));
+  $('fSection').value = 'melhorias'; $('fArea').value = 'logistico'; $('fFeat').checked = false;
+  $('formTitle').textContent = 'Novo chamado';
 }
-const closeForm = () => $('bg').classList.remove('open');
+function showForm(x) {
+  resetForm();
+  if (x) {
+    $('formTitle').textContent = 'Editar chamado';
+    $('editingId').value = x.id; $('fMonth').value = x.month; $('fSection').value = x.section; $('fArea').value = x.area;
+    $('fTitle').value = x.title; $('fSummary').value = x.summary; $('fRef').value = x.ref;
+    $('fTags').value = x.tags.join(', '); $('fDetails').value = x.details.join('\n'); $('fFeat').checked = x.featured;
+  } else $('fMonth').value = new Date().toISOString().slice(0, 7);
+  $('formPanel').classList.add('open');
+  $('formPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+const hideForm = () => { $('formPanel').classList.remove('open'); resetForm(); };
 
-async function save(status) {
-  if (!$('form').reportValidity()) return;
+async function saveForm(status) {
+  const title = $('fTitle').value.trim(), month = $('fMonth').value;
+  if (!title || !month) { alert('Preencha pelo menos Mês / edição e Título.'); return; }
+  const id = $('editingId').value;
   const item = {
-    id: editing || 'u-' + Date.now().toString(36),
-    status, featured: $('fFeat').checked,
-    section: $('fSection').value, area: $('fArea').value, month: $('fMonth').value,
-    title: $('fTitle').value.trim(), summary: $('fSummary').value.trim(), ref: $('fRef').value.trim(),
+    id: id || 'u-' + Date.now().toString(36), status, featured: $('fFeat').checked,
+    section: $('fSection').value, area: $('fArea').value, month, title,
+    summary: $('fSummary').value.trim() || 'Atualização em preparação.',
+    ref: $('fRef').value.trim() || 'Sem referência',
     tags: $('fTags').value.split(',').map((x) => x.trim()).filter(Boolean),
     details: $('fDetails').value.split('\n').map((x) => x.trim()).filter(Boolean),
   };
-  const next = editing ? items.map((i) => (i.id === editing ? item : i)) : [item, ...items];
-  if (await persist(next)) closeForm();
+  const next = id ? items.map((x) => (x.id === id ? item : x)) : [item, ...items];
+  if (await persist(next)) { hideForm(); alert(status === 'published' ? 'Atualização publicada no portal.' : 'Rascunho salvo.'); }
 }
 
-$('novo').onclick = () => openForm();
-$('cancel').onclick = closeForm;
-$('bg').addEventListener('click', (e) => { if (e.target === $('bg')) closeForm(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeForm(); });
-document.querySelectorAll('[data-save]').forEach((b) => (b.onclick = () => save(b.dataset.save)));
-['q', 'fs', 'fa'].forEach((id) => $(id).addEventListener('input', render));
-$('rows').addEventListener('click', (e) => {
+$('newCallBtn').onclick = () => showForm();
+$('cancelForm').onclick = hideForm;
+$('saveDraftAdmin').onclick = () => saveForm('draft');
+$('publishNowAdmin').onclick = () => saveForm('published');
+['adminSearch', 'adminStatusFilter', 'adminAreaFilter'].forEach((id) => $(id).addEventListener('input', renderTable));
+$('adminTableBody').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.edit) openForm(items.find((i) => i.id === b.dataset.edit));
-  if (b.dataset.toggle) persist(items.map((i) => (i.id === b.dataset.toggle ? { ...i, status: i.status === 'published' ? 'draft' : 'published' } : i)));
-  if (b.dataset.del && confirm('Excluir esta atualização? Não dá para desfazer.')) persist(items.filter((i) => i.id !== b.dataset.del));
+  if (b.dataset.edit) showForm(items.find((x) => x.id === b.dataset.edit));
+  if (b.dataset.status) persist(items.map((x) => (x.id === b.dataset.id ? { ...x, status: b.dataset.status } : x)));
+  if (b.dataset.del && confirm('Excluir este chamado?')) persist(items.filter((x) => x.id !== b.dataset.del));
 });
 
 (async () => {
   const me = await guard('admin');
   if (!me) return;
-  $('who').textContent = me.username;
+  $('adminUserName').textContent = me.username;
   const res = await api('updates');
-  items = res.items; writable = res.writable;
-  $('notice').hidden = writable;
-  render();
+  items = res.items; $('notice').hidden = res.writable;
+  renderTable();
 })();
 </script>
 </body>
