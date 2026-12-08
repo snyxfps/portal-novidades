@@ -12,13 +12,14 @@
     <div><h3>Produtos Digitais</h3><small>Administração de releases</small></div>
     <div class="adminUser"><strong id="adminUserName">—</strong><br><span>Permissão: Administrador</span></div>
     <div class="adminNav">
-      <button class="active">📋 Atualizações</button>
+      <button class="active" data-view="updates">📋 Atualizações</button>
+      <button data-view="users">👥 Usuários</button>
       <a href="/portal">🌐 Ver portal</a>
     </div>
     <button class="adminLogout" onclick="logout()">Sair</button>
   </aside>
 
-  <section class="adminMain">
+  <section class="adminMain" id="viewUpdates">
     <div class="adminHeader">
       <div><h2>Gerenciar atualizações</h2><p>Crie chamados, revise o conteúdo e publique quando estiver pronto.</p></div>
       <button id="newCallBtn" class="newCallBtn">+ Novo chamado</button>
@@ -67,6 +68,32 @@
       </table>
     </div>
   </section>
+
+  <section class="adminMain viewHidden" id="viewUsers">
+    <div class="adminHeader">
+      <div><h2>Usuários</h2><p>Crie e gerencie quem pode acessar o portal e o painel administrativo.</p></div>
+      <button id="newUserBtn" class="newCallBtn">+ Novo usuário</button>
+    </div>
+    <div class="notice" id="usersNotice" hidden></div>
+    <form id="userForm" class="userForm" autocomplete="off">
+      <h3>Novo usuário</h3>
+      <div class="formGrid">
+        <label>Usuário<input id="uName" placeholder="ex.: maria.silva" required minlength="3" maxlength="32" autocomplete="off"></label>
+        <label>Senha<input id="uPass" type="password" placeholder="mínimo 8 caracteres" required minlength="8" autocomplete="new-password"></label>
+        <label>Perfil<select id="uRole"><option value="public">Público (só o portal)</option><option value="admin">Administrador (portal + painel)</option></select></label>
+      </div>
+      <div class="formActions">
+        <button class="publishNowBtn">Criar usuário</button>
+        <button type="button" id="cancelUser" class="cancelBtn">Cancelar</button>
+      </div>
+    </form>
+    <div class="adminTableWrap">
+      <table class="adminTable" style="min-width:560px">
+        <thead><tr><th>Usuário</th><th>Perfil</th><th>Origem</th><th>Ações</th></tr></thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+    </div>
+  </section>
 </div>
 
 <script src="/assets/common.js"></script>
@@ -76,7 +103,7 @@ const $ = (id) => document.getElementById(id);
 
 async function persist(next) {
   try { items = (await api('updates', { method: 'PUT', body: { items: next } })).items; renderTable(); return true; }
-  catch (e) { alert(e.message); return false; }
+  catch (e) { toast(e.message, 'err'); return false; }
 }
 
 function renderTable() {
@@ -124,7 +151,7 @@ const hideForm = () => { $('formPanel').classList.remove('open'); resetForm(); }
 
 async function saveForm(status) {
   const title = $('fTitle').value.trim(), month = $('fMonth').value;
-  if (!title || !month) { alert('Preencha pelo menos Mês / edição e Título.'); return; }
+  if (!title || !month) { toast('Preencha pelo menos Mês / edição e Título.', 'err'); return; }
   const id = $('editingId').value;
   const item = {
     id: id || 'u-' + Date.now().toString(36), status, featured: $('fFeat').checked,
@@ -135,7 +162,7 @@ async function saveForm(status) {
     details: $('fDetails').value.split('\n').map((x) => x.trim()).filter(Boolean),
   };
   const next = id ? items.map((x) => (x.id === id ? item : x)) : [item, ...items];
-  if (await persist(next)) { hideForm(); alert(status === 'published' ? 'Atualização publicada no portal.' : 'Rascunho salvo.'); }
+  if (await persist(next)) { hideForm(); toast(status === 'published' ? 'Atualização publicada no portal' : 'Rascunho salvo'); }
 }
 
 $('newCallBtn').onclick = () => showForm();
@@ -146,8 +173,61 @@ $('publishNowAdmin').onclick = () => saveForm('published');
 $('adminTableBody').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.edit) showForm(items.find((x) => x.id === b.dataset.edit));
-  if (b.dataset.status) persist(items.map((x) => (x.id === b.dataset.id ? { ...x, status: b.dataset.status } : x)));
-  if (b.dataset.del && confirm('Excluir este chamado?')) persist(items.filter((x) => x.id !== b.dataset.del));
+  if (b.dataset.status) persist(items.map((x) => (x.id === b.dataset.id ? { ...x, status: b.dataset.status } : x))).then((ok) => ok && toast(b.dataset.status === 'published' ? 'Atualização publicada' : 'Atualização despublicada'));
+  if (b.dataset.del) dialog({ title: 'Excluir chamado?', text: 'Essa ação não pode ser desfeita.', okText: 'Excluir', danger: true })
+    .then((ok) => ok && persist(items.filter((x) => x.id !== b.dataset.del)).then((d) => d && toast('Chamado excluído')));
+});
+
+// ===== Usuários =====
+let usersList = [];
+async function loadUsers() {
+  try {
+    usersList = (await api('users')).users; $('usersNotice').hidden = true;
+  } catch (e) {
+    usersList = []; $('usersNotice').hidden = false; $('usersNotice').textContent = e.message;
+  }
+  renderUsers();
+}
+function renderUsers() {
+  $('usersBody').innerHTML = usersList.map((u) => `
+    <tr>
+      <td><strong>${esc(u.username)}</strong></td>
+      <td><span class="roleBadge ${u.role === 'admin' ? 'admin' : ''}">${u.role === 'admin' ? 'Administrador' : 'Público'}</span></td>
+      <td>${u.builtin ? 'Definido na Vercel' : 'Criado no painel'}</td>
+      <td>${u.builtin ? '<span style="color:#91a0ad;font-size:12px">Gerenciado nas variáveis de ambiente</span>' : `<div class="rowActions">
+        <button data-pass="${esc(u.username)}">Redefinir senha</button>
+        <button class="delete" data-udel="${esc(u.username)}">Excluir</button></div>`}</td>
+    </tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:#66798c;padding:28px">Nenhum usuário.</td></tr>';
+}
+document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-view]').forEach((x) => x.classList.toggle('active', x === b));
+  $('viewUpdates').classList.toggle('viewHidden', b.dataset.view !== 'updates');
+  $('viewUsers').classList.toggle('viewHidden', b.dataset.view !== 'users');
+  if (b.dataset.view === 'users') loadUsers();
+}));
+$('newUserBtn').onclick = () => { $('userForm').classList.add('open'); $('uName').focus(); };
+$('cancelUser').onclick = () => { $('userForm').classList.remove('open'); $('userForm').reset(); };
+$('userForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = $('uName').value.trim();
+  try {
+    await api('users', { method: 'POST', body: { username: name, password: $('uPass').value, role: $('uRole').value } });
+    toast('Usuário criado: ' + name);
+    $('userForm').reset(); $('userForm').classList.remove('open'); loadUsers();
+  } catch (err) { toast(err.message, 'err'); }
+});
+$('usersBody').addEventListener('click', async (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  try {
+    if (b.dataset.pass) {
+      const pw = await dialog({ title: 'Redefinir senha', text: 'Usuário: ' + b.dataset.pass, input: { label: 'Nova senha (mín. 8 caracteres)', type: 'password' }, okText: 'Salvar' });
+      if (pw) { await api('users', { method: 'PUT', body: { username: b.dataset.pass, password: pw } }); toast('Senha atualizada'); }
+    }
+    if (b.dataset.udel) {
+      const ok = await dialog({ title: 'Excluir usuário?', text: b.dataset.udel + ' perderá o acesso ao portal.', okText: 'Excluir', danger: true });
+      if (ok) { await api('users?username=' + encodeURIComponent(b.dataset.udel), { method: 'DELETE' }); toast('Usuário excluído'); loadUsers(); }
+    }
+  } catch (err) { toast(err.message, 'err'); }
 });
 
 (async () => {

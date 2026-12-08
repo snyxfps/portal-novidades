@@ -131,4 +131,51 @@ async function saveUpdates(list) {
   }
 }
 
-module.exports = { sign, verify, users, same, currentUser, cookie, kvReady, loadUpdates, saveUpdates };
+// ===== Usuários cadastrados pelo admin (tabela app_users) =====
+let usersReady;
+function initUsers() {
+  if (!usersReady) {
+    usersReady = db().query(`CREATE TABLE IF NOT EXISTS app_users (
+      username text PRIMARY KEY, password_hash text NOT NULL, role text NOT NULL,
+      created_at timestamptz NOT NULL DEFAULT now())`).catch((e) => { usersReady = null; throw e; });
+  }
+  return usersReady;
+}
+
+function hashPassword(pw) {
+  const salt = crypto.randomBytes(16);
+  return `${salt.toString('hex')}:${crypto.scryptSync(pw, salt, 64).toString('hex')}`;
+}
+function checkPassword(pw, stored) {
+  const [salt, hash] = String(stored).split(':');
+  if (!salt || !hash) return false;
+  const a = Buffer.from(hash, 'hex');
+  const b = crypto.scryptSync(pw, Buffer.from(salt, 'hex'), 64);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+async function findDbUser(username, password) {
+  if (!kvReady()) return null;
+  await initUsers();
+  const r = await db().query('SELECT username, password_hash, role FROM app_users WHERE lower(username) = lower($1)', [username]);
+  const u = r.rows[0];
+  return u && checkPassword(password, u.password_hash) ? { username: u.username, role: u.role } : null;
+}
+async function listDbUsers() {
+  await initUsers();
+  return (await db().query('SELECT username, role, created_at FROM app_users ORDER BY created_at')).rows;
+}
+async function createDbUser(username, password, role) {
+  await initUsers();
+  await db().query('INSERT INTO app_users (username, password_hash, role) VALUES ($1,$2,$3)', [username, hashPassword(password), role]);
+}
+async function setDbPassword(username, password) {
+  await initUsers();
+  return (await db().query('UPDATE app_users SET password_hash = $2 WHERE lower(username) = lower($1)', [username, hashPassword(password)])).rowCount;
+}
+async function deleteDbUser(username) {
+  await initUsers();
+  return (await db().query('DELETE FROM app_users WHERE lower(username) = lower($1)', [username])).rowCount;
+}
+
+module.exports = { sign, verify, users, same, currentUser, cookie, kvReady, loadUpdates, saveUpdates, findDbUser, listDbUsers, createDbUser, setDbPassword, deleteDbUser };

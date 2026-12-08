@@ -178,7 +178,7 @@ function openUpdate(id, push = true) {
 }
 async function copyLink(id) {
   const url = location.href.split('#')[0] + '#update=' + encodeURIComponent(id);
-  try { await navigator.clipboard.writeText(url); alert('Link copiado!'); } catch { prompt('Copie o link:', url); }
+  (await copyText(url)) ? toast('Link copiado para a área de transferência') : toast('Não foi possível copiar o link', 'err');
 }
 function closeModal() {
   $('modal').classList.remove('open');
