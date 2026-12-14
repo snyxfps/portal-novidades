@@ -131,13 +131,28 @@ async function saveUpdates(list) {
   }
 }
 
-// ===== Usuários cadastrados pelo admin (tabela app_users) =====
+// ===== Usuários (tabela app_users) =====
+// Na primeira vez, as contas das variáveis ADMIN_* e PUBLIC_* são copiadas para o banco
+// (uma única vez, marcada em app_meta). Depois disso o banco é a fonte e tudo pode ser editado no painel.
 let usersReady;
 function initUsers() {
   if (!usersReady) {
-    usersReady = db().query(`CREATE TABLE IF NOT EXISTS app_users (
-      username text PRIMARY KEY, password_hash text NOT NULL, role text NOT NULL,
-      created_at timestamptz NOT NULL DEFAULT now())`).catch((e) => { usersReady = null; throw e; });
+    usersReady = (async () => {
+      const q = (t, p) => db().query(t, p);
+      await q(`CREATE TABLE IF NOT EXISTS app_users (
+        username text PRIMARY KEY, password_hash text NOT NULL, role text NOT NULL,
+        created_at timestamptz NOT NULL DEFAULT now())`);
+      await q('CREATE UNIQUE INDEX IF NOT EXISTS app_users_lower_idx ON app_users (lower(username))');
+      await q('CREATE TABLE IF NOT EXISTS app_meta (key text PRIMARY KEY, value text)');
+      const done = await q("SELECT 1 FROM app_meta WHERE key = 'users_seeded'");
+      if (!done.rowCount) {
+        for (const u of users()) {
+          await q('INSERT INTO app_users (username, password_hash, role) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING',
+            [u.username, hashPassword(u.password), u.role]);
+        }
+        await q("INSERT INTO app_meta (key, value) VALUES ('users_seeded', 'ok') ON CONFLICT DO NOTHING");
+      }
+    })().catch((e) => { usersReady = null; throw e; });
   }
   return usersReady;
 }
@@ -177,9 +192,18 @@ async function setDbRole(username, role) {
   await initUsers();
   return (await db().query('UPDATE app_users SET role = $2 WHERE lower(username) = lower($1)', [username, role])).rowCount;
 }
+async function countAdmins() {
+  await initUsers();
+  return +(await db().query("SELECT count(*) AS n FROM app_users WHERE role = 'admin'")).rows[0].n;
+}
+async function getDbRole(username) {
+  await initUsers();
+  const r = await db().query('SELECT role FROM app_users WHERE lower(username) = lower($1)', [username]);
+  return r.rows[0] ? r.rows[0].role : null;
+}
 async function deleteDbUser(username) {
   await initUsers();
   return (await db().query('DELETE FROM app_users WHERE lower(username) = lower($1)', [username])).rowCount;
 }
 
-module.exports = { sign, verify, users, same, currentUser, cookie, kvReady, loadUpdates, saveUpdates, findDbUser, listDbUsers, createDbUser, setDbPassword, setDbRole, deleteDbUser };
+module.exports = { sign, verify, users, same, currentUser, cookie, kvReady, loadUpdates, saveUpdates, findDbUser, listDbUsers, createDbUser, setDbPassword, setDbRole, countAdmins, getDbRole, deleteDbUser };

@@ -112,7 +112,7 @@
     </form>
     <div class="adminTableWrap">
       <table class="adminTable" style="min-width:560px">
-        <thead><tr><th>Usuário</th><th>Perfil</th><th>Origem</th><th>Ações</th></tr></thead>
+        <thead><tr><th>Usuário</th><th>Perfil</th><th>Criado em</th><th>Ações</th></tr></thead>
         <tbody id="usersBody"></tbody>
       </table>
     </div>
@@ -239,26 +239,29 @@ $('confirmImport').onclick = async () => {
 };
 
 // ===== Usuários =====
-let usersList = [];
+let usersList = [], meName = '';
 async function loadUsers() {
   try {
-    usersList = (await api('users')).users; $('usersNotice').hidden = true;
+    const r = await api('users'); usersList = r.users; meName = r.me; $('usersNotice').hidden = true;
   } catch (e) {
     usersList = []; $('usersNotice').hidden = false; $('usersNotice').textContent = e.message;
   }
   renderUsers();
 }
 function renderUsers() {
-  $('usersBody').innerHTML = usersList.map((u) => `
+  $('usersBody').innerHTML = usersList.map((u) => {
+    const mine = u.username.toLowerCase() === (meName || '').toLowerCase();
+    return `
     <tr>
-      <td><strong>${esc(u.username)}</strong></td>
+      <td><strong>${esc(u.username)}</strong>${mine ? ' <small>(você)</small>' : ''}</td>
       <td><span class="roleBadge ${u.role === 'admin' ? 'admin' : ''}">${u.role === 'admin' ? 'Administrador' : 'Público'}</span></td>
-      <td>${u.builtin ? 'Definido na Vercel' : 'Criado no painel'}</td>
-      <td>${u.builtin ? '<span style="color:#91a0ad;font-size:12px">Gerenciado nas variáveis de ambiente</span>' : `<div class="rowActions">
-        <button data-role="${esc(u.username)}" data-to="${u.role === 'admin' ? 'public' : 'admin'}">${u.role === 'admin' ? 'Tornar público' : 'Tornar administrador'}</button>
+      <td>${new Date(u.created_at).toLocaleDateString('pt-BR')}</td>
+      <td><div class="rowActions">
+        ${mine ? '' : `<button data-role="${esc(u.username)}" data-to="${u.role === 'admin' ? 'public' : 'admin'}">${u.role === 'admin' ? 'Tornar público' : 'Tornar administrador'}</button>`}
         <button data-pass="${esc(u.username)}">Redefinir senha</button>
-        <button class="delete" data-udel="${esc(u.username)}">Excluir</button></div>`}</td>
-    </tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:#66798c;padding:28px">Nenhum usuário.</td></tr>';
+        ${mine ? '' : `<button class="delete" data-udel="${esc(u.username)}">Excluir</button>`}</div></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="4" style="text-align:center;color:#66798c;padding:28px">Nenhum usuário.</td></tr>';
 }
 document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
   document.querySelectorAll('[data-view]').forEach((x) => x.classList.toggle('active', x === b));
