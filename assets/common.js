@@ -34,9 +34,12 @@ async function logout() {
   location.replace('/');
 }
 
-// Ícones do layout (o banco guarda só o conteúdo; ícone vem do tipo ou da lista abaixo)
-const SEED_ICONS = {"seed-1":"🤖","seed-2":"👤","seed-3":"🗺️","seed-4":"🌡️","seed-5":"🚚","seed-6":"🔌","seed-7":"📍","seed-8":"📡","seed-9":"🛡️","seed-10":"✅","seed-11":"📊","seed-12":"🔄","seed-13":"📏","seed-14":"📋","seed-15":"🧭","seed-16":"⏱️","seed-17":"🎥","seed-18":"📣","seed-19":"🔧"};
-const iconOf = (u) => SEED_ICONS[u.id] || (u.section === 'melhorias' ? '✨' : '🛠️');
+// Ícone do card: traço fino, por frente (sem emojis)
+const ICONS = {
+  logistico: '<svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13v10H1z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="5.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>',
+  risco: '<svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
+};
+const iconOf = (u) => ICONS[u.area] || ICONS.logistico;
 
 // ===== Avisos e diálogos do próprio site (sem alert/confirm/prompt do navegador) =====
 function toast(msg, type = 'ok') {

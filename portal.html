@@ -33,7 +33,7 @@
       <p>Uma experiência mais simples para acompanhar evoluções, melhorias e correções do produto, com foco no impacto para a operação.</p>
     </div>
     <div class="heroPanel">
-      <span style="font-size:12px;color:#9fe8ef;text-transform:uppercase;font-weight:900">Atualização atual</span>
+      <span style="font-size:12px;color:#9fe8ef;text-transform:uppercase;font-weight:700">Atualização atual</span>
       <b id="heroMonth">—</b>
       <span style="color:#c8dbe8">Conteúdo organizado para leitura rápida, com detalhes sob demanda.</span>
       <div class="heroStats heroStatsTwo">
@@ -46,19 +46,19 @@
 
 <main id="novidades" class="wrap">
   <div class="toolbar">
-    <label class="search">🔎 <input id="search" placeholder="Buscar por palavra-chave, tecnologia ou ATD..."></label>
+    <label class="search"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="search" placeholder="Buscar por palavra-chave, tecnologia ou ATD..."></label>
     <select id="month" class="select"></select>
   </div>
 
   <div class="mainTabs">
-    <button class="mainTab active" data-section="melhorias">✨ Melhorias</button>
-    <button class="mainTab" data-section="bugs">🛠️ Bugs / Correções</button>
+    <button class="mainTab active" data-section="melhorias">Melhorias</button>
+    <button class="mainTab" data-section="bugs">Bugs / Correções</button>
   </div>
 
   <div class="subfilters">
     <button class="subfilter active" data-area="all">Todos</button>
-    <button class="subfilter" data-area="logistico">🚚 Logístico</button>
-    <button class="subfilter" data-area="risco">🛡️ Risco</button>
+    <button class="subfilter" data-area="logistico">Logístico</button>
+    <button class="subfilter" data-area="risco">Risco</button>
   </div>
 
   <div id="highlight"></div>
@@ -94,7 +94,7 @@
           <span>WhatsApp: (51) 8038-2932</span>
         </a>
         <a class="emailBtn" href="mailto:growth.pd@apisul.com.br" aria-label="Enviar e-mail para Produtos Digitais">
-          <span class="mailIcon">✉</span>
+          <span class="mailIcon"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
           <span>growth.pd@apisul.com.br</span>
         </a>
       </div>
@@ -162,7 +162,7 @@ function render() {
       <div class="tags">${u.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       <div class="meta">${esc(u.ref)}</div>
       <button class="detailsBtn" data-open="${esc(u.id)}">Ver detalhes →</button>
-      <div class="permalink" data-copy="${esc(u.id)}">🔗 Copiar link desta atualização</div>
+      <div class="permalink" data-copy="${esc(u.id)}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> Copiar link desta atualização</div>
     </article>`).join('');
 }
 function openUpdate(id, push = true) {
@@ -172,7 +172,7 @@ function openUpdate(id, push = true) {
   $('modalBody').innerHTML = `<p style="font-size:16px;line-height:1.6;color:#4c6578">${esc(u.summary)}</p>
     <h3>Principais entregas</h3><ul>${u.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
     <div class="refbox"><strong>Referência:</strong> ${esc(u.ref)}<br><strong>Frente:</strong> ${AREA[u.area]}<br><strong>Edição:</strong> ${monthLabel(u.month)}</div>
-    <div class="permalink" data-copy="${esc(u.id)}">🔗 Copiar URL individual</div>`;
+    <div class="permalink" data-copy="${esc(u.id)}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> Copiar URL individual</div>`;
   $('modal').classList.add('open');
   if (push) history.replaceState(null, '', '#update=' + encodeURIComponent(id));
 }

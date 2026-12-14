@@ -12,9 +12,9 @@
     <div><h3>Produtos Digitais</h3><small>Administração de releases</small></div>
     <div class="adminUser"><strong id="adminUserName">—</strong><br><span>Permissão: Administrador</span></div>
     <div class="adminNav">
-      <button class="active" data-view="updates">📋 Atualizações</button>
-      <button data-view="users">👥 Usuários</button>
-      <a href="/portal">🌐 Ver portal</a>
+      <button class="active" data-view="updates">Atualizações</button>
+      <button data-view="users">Usuários</button>
+      <a href="/portal">Ver portal</a>
     </div>
     <button class="adminLogout" onclick="logout()">Sair</button>
   </aside>
@@ -22,7 +22,7 @@
   <section class="adminMain" id="viewUpdates">
     <div class="adminHeader">
       <div><h2>Gerenciar atualizações</h2><p>Crie chamados, revise o conteúdo e publique quando estiver pronto.</p></div>
-      <div class="btns"><button id="importBtn" class="importBtn">⬆ Importar Word</button><button id="newCallBtn" class="newCallBtn">+ Novo chamado</button></div>
+      <div class="btns"><button id="importBtn" class="importBtn">Importar Word</button><button id="newCallBtn" class="newCallBtn">+ Novo chamado</button></div>
     </div>
 
     <div class="notice" id="notice" hidden>O banco de dados ainda não está configurado (variável <b>DATABASE_URL</b>): as alterações não serão salvas.</div>
@@ -36,7 +36,7 @@
 
     <div id="importPanel" class="formPanel">
       <h3>Importar atualizações de um Word</h3>
-      <p class="importHelp">Cada <b>página</b> do documento vira um card. <a href="/assets/modelo-novidades.docx" download="Modelo-Novidades-ApisulLog.docx">⬇ Baixar o modelo (.docx)</a> e envie o arquivo preenchido.</p>
+      <p class="importHelp">Cada <b>página</b> do documento vira um card. <a href="/assets/modelo-novidades.docx" download="Modelo-Novidades-ApisulLog.docx">Baixar o modelo (.docx)</a> e envie o arquivo preenchido.</p>
       <label class="dropzone" id="drop">
         <input type="file" id="docxFile" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
         <strong id="dropTitle">Clique para escolher o arquivo .docx</strong><span id="dropSub">ou arraste o documento para cá</span>
@@ -151,7 +151,7 @@ function renderTable() {
           : `<button class="unpublish" data-status="draft" data-id="${esc(x.id)}">Despublicar</button>`}
         <button class="delete" data-del="${esc(x.id)}">Excluir</button>
       </div></td>
-    </tr>`).join('') : '<tr><td colspan="7" style="text-align:center;color:#66798c;padding:28px">Nenhum chamado encontrado.</td></tr>';
+    </tr>`).join('') : '<tr><td colspan="7" style="text-align:center;color:#55687a;padding:28px">Nenhum chamado encontrado.</td></tr>';
 }
 
 function resetForm() {
@@ -217,7 +217,7 @@ async function handleDocx(file) {
     pendingImport = res.items;
     $('importWarn').innerHTML = res.warnings.map((w) => `<div class="notice">${esc(w)}</div>`).join('');
     $('importRows').innerHTML = res.items.map((x) => `<tr><td>${x.section === 'bugs' ? 'Correção' : 'Melhoria'}</td><td>${AREA[x.area]}</td><td>${monthLabel(x.month)}</td><td><strong>${esc(x.title)}</strong></td></tr>`).join('')
-      || '<tr><td colspan="4" style="text-align:center;color:#66798c;padding:20px">Nenhum card válido.</td></tr>';
+      || '<tr><td colspan="4" style="text-align:center;color:#55687a;padding:20px">Nenhum card válido.</td></tr>';
     $('dropSub').textContent = res.items.length + (res.items.length === 1 ? ' card encontrado' : ' cards encontrados');
     $('importResult').classList.remove('viewHidden'); $('importOnlyCancel').classList.add('viewHidden');
     $('confirmImport').disabled = !res.items.length;
@@ -261,7 +261,7 @@ function renderUsers() {
         <button data-pass="${esc(u.username)}">Redefinir senha</button>
         ${mine ? '' : `<button class="delete" data-udel="${esc(u.username)}">Excluir</button>`}</div></td>
     </tr>`;
-  }).join('') || '<tr><td colspan="4" style="text-align:center;color:#66798c;padding:28px">Nenhum usuário.</td></tr>';
+  }).join('') || '<tr><td colspan="4" style="text-align:center;color:#55687a;padding:28px">Nenhum usuário.</td></tr>';
 }
 document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
   document.querySelectorAll('[data-view]').forEach((x) => x.classList.toggle('active', x === b));
