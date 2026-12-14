@@ -83,3 +83,98 @@ async function copyText(text) {
   let ok = false; try { ok = document.execCommand('copy'); } catch {}
   ta.remove(); return ok;
 }
+
+// ===== Menus suspensos próprios (substituem o <select> e o <input type="month"> nativos) =====
+const CS_CHEV = '<svg class="cs-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const CS_CHECK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+const csOpen = new Set();
+const csCloseAll = (except) => csOpen.forEach((c) => c !== except && c());
+document.addEventListener('mousedown', (e) => { if (!e.target.closest('.cs')) csCloseAll(); });
+
+function csShell(native) {
+  const wrap = document.createElement('div');
+  wrap.className = 'cs';
+  native.parentNode.insertBefore(wrap, native);
+  wrap.appendChild(native);
+  native.classList.add('cs-native'); native.tabIndex = -1; native.setAttribute('aria-hidden', 'true');
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'cs-btn'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+  const panel = document.createElement('div');
+  panel.hidden = true;
+  wrap.append(btn, panel);
+  const close = () => { if (panel.hidden) return; panel.hidden = true; wrap.classList.remove('open', 'up'); btn.setAttribute('aria-expanded', 'false'); csOpen.delete(close); };
+  const open = () => {
+    csCloseAll(close); panel.hidden = false; wrap.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); csOpen.add(close);
+    const r = panel.getBoundingClientRect();
+    if (r.bottom > innerHeight - 8 && wrap.getBoundingClientRect().top > r.height + 16) wrap.classList.add('up');
+  };
+  // clicar dentro do painel não pode "reclicar" o botão quando o campo está dentro de um <label>
+  panel.addEventListener('click', (e) => e.preventDefault());
+  panel.addEventListener('mousedown', (e) => e.preventDefault());
+  return { wrap, btn, panel, open, close };
+}
+
+function enhanceSelect(sel) {
+  if (sel.dataset.cs) return; sel.dataset.cs = '1';
+  const { btn, panel, open, close } = csShell(sel);
+  panel.className = 'cs-panel'; panel.setAttribute('role', 'listbox');
+  let act = -1;
+  const label = () => { const o = sel.options[sel.selectedIndex]; btn.innerHTML = `<span class="cs-txt">${esc(o ? o.textContent : '')}</span>${CS_CHEV}`; };
+  const build = () => {
+    panel.innerHTML = [...sel.options].map((o, i) => `<div role="option" class="cs-opt ${i === sel.selectedIndex ? 'sel' : ''}" data-i="${i}" aria-selected="${i === sel.selectedIndex}"><span>${esc(o.textContent)}</span>${i === sel.selectedIndex ? CS_CHECK : ''}</div>`).join('');
+    label();
+  };
+  const mark = (i) => {
+    const items = [...panel.children]; if (!items.length) return;
+    act = Math.max(0, Math.min(items.length - 1, i));
+    items.forEach((x, k) => x.classList.toggle('act', k === act));
+    items[act].scrollIntoView({ block: 'nearest' });
+  };
+  const choose = (i) => { sel.selectedIndex = i; build(); close(); btn.focus(); sel.dispatchEvent(new Event('change', { bubbles: true })); };
+  const proto = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+  Object.defineProperty(sel, 'value', { configurable: true, get() { return proto.get.call(sel); }, set(v) { proto.set.call(sel, v); build(); } });
+  new MutationObserver(build).observe(sel, { childList: true });
+  btn.addEventListener('click', () => { if (panel.hidden) { open(); mark(sel.selectedIndex); } else close(); });
+  panel.addEventListener('click', (e) => { const o = e.target.closest('.cs-opt'); if (o) choose(+o.dataset.i); });
+  btn.addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (panel.hidden) { if (['ArrowDown', 'ArrowUp'].includes(k)) { e.preventDefault(); open(); mark(sel.selectedIndex); } return; }
+    if (k === 'Escape') { e.preventDefault(); close(); }
+    else if (k === 'Tab') close();
+    else if (k === 'ArrowDown') { e.preventDefault(); mark(act + 1); }
+    else if (k === 'ArrowUp') { e.preventDefault(); mark(act - 1); }
+    else if (k === 'Home') { e.preventDefault(); mark(0); }
+    else if (k === 'End') { e.preventDefault(); mark(1e6); }
+    else if (k === 'Enter' || k === ' ') { e.preventDefault(); if (act >= 0) choose(act); }
+  });
+  build();
+}
+
+function enhanceMonth(inp) {
+  if (inp.dataset.cs) return; inp.dataset.cs = '1';
+  const val = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  inp.type = 'hidden';
+  const { btn, panel, open, close } = csShell(inp);
+  panel.className = 'cs-panel cs-month';
+  let year = new Date().getFullYear();
+  const cur = () => val.get.call(inp);
+  const label = () => { btn.innerHTML = `<span class="cs-txt ${cur() ? '' : 'ph'}">${cur() ? esc(monthLabel(cur())) : 'Selecione o mês'}</span>${CS_CHEV}`; };
+  const build = () => {
+    const [cy, cm] = (cur() || '').split('-').map(Number);
+    panel.innerHTML = `<div class="cs-yr"><button type="button" data-y="-1" aria-label="Ano anterior">‹</button><strong>${year}</strong><button type="button" data-y="1" aria-label="Próximo ano">›</button></div>
+      <div class="cs-grid">${MESES.map((m, i) => `<button type="button" class="${cy === year && cm === i + 1 ? 'sel' : ''}" data-m="${i + 1}">${m.slice(0, 3)}</button>`).join('')}</div>`;
+  };
+  Object.defineProperty(inp, 'value', { configurable: true, get() { return cur(); }, set(v) { val.set.call(inp, v); if (/^\d{4}-/.test(v)) year = +v.slice(0, 4); label(); } });
+  btn.addEventListener('click', () => { if (panel.hidden) { year = /^\d{4}-/.test(cur()) ? +cur().slice(0, 4) : year; build(); open(); } else close(); });
+  panel.addEventListener('click', (e) => {
+    const y = e.target.closest('[data-y]'); if (y) { year += +y.dataset.y; build(); return; }
+    const m = e.target.closest('[data-m]'); if (!m) return;
+    val.set.call(inp, `${year}-${String(m.dataset.m).padStart(2, '0')}`); label(); close(); btn.focus();
+    inp.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  btn.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  label();
+}
+
+document.querySelectorAll('select').forEach(enhanceSelect);
+document.querySelectorAll('input[type=month]').forEach(enhanceMonth);

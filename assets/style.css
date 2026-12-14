@@ -346,3 +346,39 @@ body{font-size:15px;line-height:1.55}
 .loginLogos img{height:42px}
 .loginLogos img.pd{height:36px}
 @media(max-width:650px){.logos img.apisul{height:34px}.logos img.pd{height:30px}}
+
+/* ===== Menus suspensos próprios ===== */
+.cs{position:relative;display:block}
+.toolbar .cs,.adminToolbar .cs{display:inline-block;min-width:190px}
+.formGrid .cs{margin-top:6px}
+.cs-native{position:absolute!important;opacity:0;pointer-events:none;width:1px!important;height:1px!important;padding:0!important;border:0!important;margin:0!important}
+.cs-btn{width:100%;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;
+  background:#fff;border:1px solid #d6e2eb;border-radius:8px;padding:9px 12px;color:var(--text);
+  font-family:inherit;font-size:14px;font-weight:500;line-height:1.3;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.cs-btn:hover{border-color:#9db7cb}
+.cs.open .cs-btn{border-color:#0b63ce;box-shadow:0 0 0 3px rgba(11,99,206,.12)}
+.cs-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-txt.ph{color:#7b8a98}
+.cs-chev{flex:0 0 16px;color:var(--muted);transition:transform .15s}
+.cs.open .cs-chev{transform:rotate(180deg)}
+.cs-panel{position:absolute;left:0;min-width:100%;top:calc(100% + 6px);z-index:60;padding:6px;background:#fff;
+  border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 36px rgba(7,54,90,.16);max-height:288px;overflow:auto;
+  animation:csin .12s ease-out}
+.cs.up .cs-panel{top:auto;bottom:calc(100% + 6px)}
+@keyframes csin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.cs-opt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 10px;border-radius:6px;cursor:pointer;
+  font-size:14px;font-weight:500;color:var(--text);white-space:nowrap}
+.cs-opt:hover,.cs-opt.act{background:#eef5fb}
+.cs-opt.sel{color:var(--navy);font-weight:600}
+.cs-opt svg{color:var(--blue);flex:0 0 auto}
+.cs-month{width:264px;min-width:264px;padding:10px;font-size:14px;font-weight:500}
+.cs-yr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cs-yr strong{font-size:15px;font-weight:600}
+.cs-yr button{width:32px;height:32px;border:0;background:transparent;border-radius:8px;font-size:20px;line-height:1;color:var(--muted);cursor:pointer}
+.cs-yr button:hover{background:#eef5fb;color:var(--text)}
+.cs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cs-grid button{border:0;background:transparent;border-radius:8px;padding:10px 0;font:inherit;font-size:14px;color:var(--text);cursor:pointer}
+.cs-grid button:hover{background:#eef5fb}
+.cs-grid button.sel{background:var(--navy);color:#fff;font-weight:600}
+.cs-panel.cs-month{max-height:none;overflow:visible}
+@media(max-width:560px){.toolbar .cs,.adminToolbar .cs{display:block;width:100%}}
