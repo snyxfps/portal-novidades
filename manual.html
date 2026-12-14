@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de Espelhamento | Portal</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="manualPage">
+
+<header class="topbar">
+  <div class="topin">
+    <div class="logos">
+      <img class="apisul" src="/assets/apisul.png" alt="Apisul">
+      <div class="divider"></div>
+      <img class="pd" src="/assets/pd.png" alt="Produtos Digitais">
+    </div>
+    <nav class="nav" id="nav">
+      <a href="/portal">Novidades</a>
+      <a href="/manual" class="current">Manual de Espelhamento</a>
+      <span class="who" id="who"></span>
+      <button class="linkbtn" onclick="logout()">Sair</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero heroSlim">
+  <div class="heroIn heroOne">
+    <div>
+      <span class="eyebrow">Produtos Digitais Apisul</span>
+      <h1>Manual de Espelhamento</h1>
+      <p>Espelhamento por tecnologia, sempre na versão mais recente publicada pelo time de Produtos Digitais.</p>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div id="state" class="empty">Carregando manual…</div>
+
+  <section id="doc" hidden>
+    <div class="manualBar">
+      <div>
+        <h2 id="docTitle" style="margin:0 0 4px"></h2>
+        <span id="docMeta" class="manualMeta"></span>
+      </div>
+      <div class="manualActs">
+        <a id="dlPdf" class="primaryBtn manualBtn" hidden>Baixar PDF</a>
+        <a id="dlDocx" class="cancelBtn manualBtn" hidden>Baixar Word (.docx)</a>
+        <a id="openPdf" class="cancelBtn manualBtn" target="_blank" rel="noopener" hidden>Abrir em nova aba</a>
+      </div>
+    </div>
+    <iframe id="viewer" class="manualViewer" title="Manual de Espelhamento" hidden></iframe>
+  </section>
+</main>
+
+<script src="/assets/common.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const fmtDate = (iso) => new Date(iso).toLocaleDateString('pt-BR');
+
+(async () => {
+  const me = await guard();
+  if (!me) return;
+  $('who').textContent = me.username;
+  if (me.role === 'admin') $('nav').insertAdjacentHTML('afterbegin', '<a href="/admin">Painel admin</a>');
+
+  let data;
+  try { data = await api('manual'); }
+  catch { $('state').textContent = 'Não foi possível carregar o manual agora. Tente novamente em instantes.'; return; }
+
+  const pdf = data.files.find((f) => f.kind === 'pdf');
+  const docx = data.files.find((f) => f.kind === 'docx');
+  const main = pdf || docx;
+  if (!main) {
+    $('state').innerHTML = 'O manual ainda não foi publicado.' + (me.role === 'admin' ? ' <a href="/admin">Enviar pelo painel admin</a>' : '');
+    return;
+  }
+  $('docTitle').textContent = main.name.replace(/\.[^.]+$/, '');
+  $('docMeta').textContent = `Atualizado em ${fmtDate(main.uploaded_at)}`;
+  if (pdf) {
+    $('dlPdf').hidden = false; $('dlPdf').href = '/api/manual?file=pdf&download=1';
+    $('openPdf').hidden = false; $('openPdf').href = '/api/manual?file=pdf';
+    $('viewer').hidden = false; $('viewer').src = '/api/manual?file=pdf#navpanes=0&view=FitH';
+  }
+  if (docx) { $('dlDocx').hidden = false; $('dlDocx').href = '/api/manual?file=docx'; }
+  $('state').hidden = true; $('doc').hidden = false;
+})();
+</script>
+</body>
+</html>

@@ -13,6 +13,7 @@
     <div class="adminUser"><strong id="adminUserName">—</strong><br><span>Permissão: Administrador</span></div>
     <div class="adminNav">
       <button class="active" data-view="updates">Atualizações</button>
+      <button data-view="manual">Manual de Espelhamento</button>
       <button data-view="users">Usuários</button>
       <a href="/portal">Ver portal</a>
     </div>
@@ -89,6 +90,26 @@
         <thead><tr><th>Status</th><th>Tipo</th><th>Frente</th><th>Título</th><th>Referência</th><th>Edição</th><th>Ações</th></tr></thead>
         <tbody id="adminTableBody"></tbody>
       </table>
+    </div>
+  </section>
+
+  <section class="adminMain viewHidden" id="viewManual">
+    <div class="adminHeader">
+      <div><h2>Manual de Espelhamento</h2><p>Os arquivos enviados aqui aparecem na aba <b>Manual de Espelhamento</b> do portal.</p></div>
+    </div>
+    <div class="notice" id="manualNotice" hidden></div>
+    <div class="adminHint"><strong>Como atualizar:</strong> escolha o arquivo novo e ele substitui o anterior na hora. O PDF é exibido na página; o Word fica para download. Tamanho máximo: 3 MB por arquivo.</div>
+    <div class="formPanel open" style="padding-top:8px;padding-bottom:8px">
+      <div class="mfRow">
+        <div><strong>PDF</strong><small id="mfInfoPdf">—</small></div>
+        <div class="rowActions"><input type="file" id="mfFilePdf" accept=".pdf,application/pdf" hidden>
+          <button class="publish" id="mfPickPdf">Enviar PDF</button><button class="delete" id="mfDelPdf" hidden>Remover</button></div>
+      </div>
+      <div class="mfRow">
+        <div><strong>Word (.docx)</strong><small id="mfInfoDocx">—</small></div>
+        <div class="rowActions"><input type="file" id="mfFileDocx" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+          <button class="publish" id="mfPickDocx">Enviar Word</button><button class="delete" id="mfDelDocx" hidden>Remover</button></div>
+      </div>
     </div>
   </section>
 
@@ -238,6 +259,37 @@ $('confirmImport').onclick = async () => {
   }
 };
 
+// ===== Manual de Espelhamento =====
+const MF = { pdf: 'Pdf', docx: 'Docx' };
+async function loadManual() {
+  let r;
+  try { r = await api('manual'); } catch (e) { r = { writable: false, files: [] }; toast(e.message, 'err'); }
+  $('manualNotice').hidden = r.writable;
+  $('manualNotice').textContent = 'O banco de dados ainda não está configurado (variável DATABASE_URL): não é possível enviar arquivos.';
+  for (const k of Object.keys(MF)) {
+    const f = r.files.find((x) => x.kind === k), S = MF[k];
+    $('mfInfo' + S).textContent = f ? `${f.name} · ${f.size > 1048576 ? (f.size / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(f.size / 1024)) + " KB"} · enviado em ${new Date(f.uploaded_at).toLocaleString('pt-BR')}` : 'Nenhum arquivo enviado';
+    $('mfPick' + S).textContent = (f ? 'Substituir ' : 'Enviar ') + (k === 'pdf' ? 'PDF' : 'Word');
+    $('mfDel' + S).hidden = !f;
+  }
+}
+for (const [k, S] of Object.entries(MF)) {
+  $('mfPick' + S).onclick = () => $('mfFile' + S).click();
+  $('mfFile' + S).addEventListener('change', async (e) => {
+    const file = e.target.files[0]; e.target.value = '';
+    if (!file) return;
+    if (file.size > 3 * 1024 * 1024) { toast('Arquivo acima de 3 MB.', 'err'); return; }
+    try {
+      await api('manual', { method: 'POST', body: { kind: k, name: file.name, file: await toB64(file) } });
+      toast('Arquivo enviado. Já está no portal.'); loadManual();
+    } catch (err) { toast(err.message, 'err'); }
+  });
+  $('mfDel' + S).onclick = async () => {
+    if (!(await dialog({ title: 'Remover arquivo?', text: 'Ele deixa de aparecer na aba do portal.', okText: 'Remover', danger: true }))) return;
+    try { await api('manual?file=' + k, { method: 'DELETE' }); toast('Arquivo removido'); loadManual(); } catch (err) { toast(err.message, 'err'); }
+  };
+}
+
 // ===== Usuários =====
 let usersList = [], meName = '';
 async function loadUsers() {
@@ -267,7 +319,9 @@ document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('clic
   document.querySelectorAll('[data-view]').forEach((x) => x.classList.toggle('active', x === b));
   $('viewUpdates').classList.toggle('viewHidden', b.dataset.view !== 'updates');
   $('viewUsers').classList.toggle('viewHidden', b.dataset.view !== 'users');
+  $('viewManual').classList.toggle('viewHidden', b.dataset.view !== 'manual');
   if (b.dataset.view === 'users') loadUsers();
+  if (b.dataset.view === 'manual') loadManual();
 }));
 $('newUserBtn').onclick = () => { $('userForm').classList.add('open'); $('uName').focus(); };
 $('cancelUser').onclick = () => { $('userForm').classList.remove('open'); $('userForm').reset(); };

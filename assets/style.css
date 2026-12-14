@@ -382,3 +382,20 @@ body{font-size:15px;line-height:1.55}
 .cs-grid button.sel{background:var(--navy);color:#fff;font-weight:600}
 .cs-panel.cs-month{max-height:none;overflow:visible}
 @media(max-width:560px){.toolbar .cs,.adminToolbar .cs{display:block;width:100%}}
+
+/* ===== Manual de Espelhamento ===== */
+[hidden]{display:none!important}
+.nav a.current{color:var(--blue)}
+.heroSlim .heroIn{padding-top:44px;padding-bottom:44px}
+.heroOne{grid-template-columns:1fr}
+.manualBar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.manualMeta{color:var(--muted);font-size:14px}
+.manualActs{display:flex;gap:10px;flex-wrap:wrap}
+.manualBtn{text-decoration:none;display:inline-block;cursor:pointer}
+.manualViewer{width:100%;height:80vh;min-height:520px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.mfRow{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--line)}
+.mfRow:first-of-type{border-top:0}
+.mfRow small{display:block;color:var(--muted);margin-top:3px}
+.manualPage .nav{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+.manualPage .topin{gap:14px;flex-wrap:wrap}
+@media(max-width:700px){.manualPage .who{display:none}.manualActs{width:100%}.manualBtn{flex:1 1 100%;text-align:center}.manualViewer{height:70vh;min-height:420px}}

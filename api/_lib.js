@@ -206,4 +206,4 @@ async function deleteDbUser(username) {
   return (await db().query('DELETE FROM app_users WHERE lower(username) = lower($1)', [username])).rowCount;
 }
 
-module.exports = { sign, verify, users, same, currentUser, cookie, kvReady, loadUpdates, saveUpdates, findDbUser, listDbUsers, createDbUser, setDbPassword, setDbRole, countAdmins, getDbRole, deleteDbUser };
+module.exports = { db, sign, verify, users, same, currentUser, cookie, kvReady, loadUpdates, saveUpdates, findDbUser, listDbUsers, createDbUser, setDbPassword, setDbRole, countAdmins, getDbRole, deleteDbUser };

@@ -26,3 +26,9 @@ Sem variáveis, valem os padrões `admin / admin123` e `usuario / apisul123` e u
 
 ## Conteúdo inicial
 `data/updates.json` é o seed (edição Agosto/2026). Ele só é carregado quando a tabela é criada; depois disso o PostgreSQL é a fonte.
+
+
+## Manual de Espelhamento
+O admin envia o PDF e/ou o Word em **Painel admin → Manual de Espelhamento**; o arquivo novo substitui o anterior e já aparece
+na aba `/manual` (PDF exibido na página, com download do PDF e do Word). Os arquivos ficam no PostgreSQL (tabela `manual_files`,
+criada sozinha), então exige `DATABASE_URL`. Limite de 3 MB por arquivo.
